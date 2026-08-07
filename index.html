@@ -6,7 +6,7 @@
 
 <!-- ══ EDIT ME ═══════════════════════════════════════════════════════ -->
 <title>Rohith P — Physical AI &amp; Robotics</title>
-<meta name="description" content="Rohith P — physical AI and robotics engineer. Bimanual manipulation, sim-to-real, VLA policies. Aerospace B.Tech. Founder of Botneu.">
+<meta name="description" content="Rohith P — physical AI and robotics engineer. Bimanual manipulation, sim-to-real, VLA policies. Aerospace B.Tech.">
 <!-- ═════════════════════════════════════════════════════════════════ -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,19 +395,19 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(-
       <p class="tl-where">Hindustan Institute of Technology &amp; Science · CGPA 9.07 / 10. Competition aeromodelling throughout.</p>
     </div>
     <div class="tl-item">
-      <p class="tl-when">2023</p>
+      <p class="tl-when">Dec 2022 — May 2023</p>
       <p class="tl-what">Research project, DRDO CABS</p>
       <p class="tl-where">Bangalore. Draping effects in the composite radome of the Airbus A320.</p>
     </div>
     <div class="tl-item">
-      <p class="tl-when">Dec 2023 — Mar 2025</p>
-      <p class="tl-what">Entrepreneur in Residence — Physical AI</p>
-      <p class="tl-where">MadeIt Innovation Foundation. GPU-accelerated motion planning, plus product and market work with early-stage startups.</p>
+      <p class="tl-when">May 2023 — Nov 2023</p>
+      <p class="tl-what">CAE Engineer — Vehicle Engineering</p>
+      <p class="tl-where">TVS Motors, R&amp;D. Structural and chassis analysis in Ansys and HyperMesh.</p>
     </div>
     <div class="tl-item">
-      <p class="tl-when">2025 — present</p>
-      <p class="tl-what">Founded Botneu</p>
-      <p class="tl-where">A WhatsApp automation product, built solo alongside the day job. Now at ₹50K monthly revenue.</p>
+      <p class="tl-when">Dec 2023 — Mar 2025</p>
+      <p class="tl-what">Entrepreneur in Residence — Physical AI</p>
+      <p class="tl-where">MadeIt Innovation Foundation, a government-funded incubator at IIITDM Kancheepuram. GPU-accelerated motion planning, plus product and market work with early-stage startups.</p>
     </div>
     <div class="tl-item is-now">
       <p class="tl-when">Mar 2025 — present</p>
@@ -443,7 +443,7 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(-
   <div class="block-head rv">
     <p class="eyebrow">03 — Record</p>
     <h2 class="h2">Competitions, awards, and things I was picked for</h2>
-    <p class="lede">Placements are stated with the field size, because 2nd of 240 and 2nd of 6 are different facts.</p>
+    <p class="lede">Placements are stated with the field size, because 2nd of 240 and 2nd of 6 are different facts. <strong style="color:var(--ink)">₹15.3L</strong> in grant funding received to date across three programs.</p>
   </div>
   <div id="record-list" class="rv"></div>
 </section>
@@ -543,7 +543,6 @@ footer p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(-
     <a class="clink" href="mailto:psrohith0601@gmail.com"><b>Email</b><span>psrohith0601@gmail.com</span></a>
     <a class="clink" href="https://linkedin.com/in/handle"><b>LinkedIn</b><span>/in/handle</span></a>
     <a class="clink" href="https://github.com/handle"><b>GitHub</b><span>@handle</span></a>
-    <a class="clink" href="https://www.botneu.in/"><b>Botneu</b><span>botneu.in</span></a>
     <a class="clink" href="assets/cv.pdf" download><b>CV</b><span>PDF</span></a>
   </div>
 </section>
@@ -624,26 +623,96 @@ const PROJECTS = [
     gallery: []
   },
   {
+    id: 'forklift-brake',
+    track: 'ai',
+    year: '2026',
+    title: 'Vision-based emergency braking for diesel forklifts',
+    role: 'Team lead',
+    summary: 'A computer-vision system triggering a linear-actuator emergency brake on diesel forklifts, built for the TATA Innoverse Challenge — won.',
+    metrics: [ {value:'Winner', label:'TATA Innoverse 2026'}, {value:'[N] ms', label:'detection to brake'} ],
+    tools: ['Computer vision','Linear actuator','Embedded control','[detection model]'],
+    media: { kind:'image', src:'' },
+    problem: 'Diesel forklifts operate around pedestrians in warehouses and yards with limited visibility and no automatic way to stop if the operator misses a person or obstacle in the path. Industrial forklift accidents are a real and recurring safety problem, and most fleets have no retrofit path to autonomous braking.',
+    approach: 'Led a team building a vision-based detection pipeline that identifies people and obstacles in the forklift path and triggers a linear-actuator-driven emergency brake when a collision risk crosses a threshold. [Add detail on the detection model/camera setup, and how the actuator integrates with the existing brake system.]',
+    contribution: 'Led the team — set the technical direction and [add your specific hands-on contribution: vision pipeline, actuator integration, systems integration, etc.]',
+    results: 'Won the TATA Innoverse Challenge, 2026. [Add detection accuracy, response time, and any testing against a real or simulated forklift.]',
+    learned: '[What building for an industrial safety context taught you that a research demo would not have — reliability requirements, false-positive tolerance, retrofit constraints.]',
+    gallery: []
+  },
+  {
+    id: 'aeroworm',
+    track: 'venture',
+    year: 'Late 2023',
+    title: 'Aeroworm — drone services for agriculture',
+    role: 'Co-founder [confirm if solo or co-founded]',
+    url: 'https://www.aeroworm.in/',
+    summary: 'Rented and operated drones to provide agricultural surveying across Tamil Nadu, crossing ₹1 lakh in revenue within two months before winding down.',
+    metrics: [ {value:'₹1L+', label:'revenue, 2 months'}, {value:'Wound down', label:'status'} ],
+    tools: ['Drone operations','Agricultural surveying','[drone hardware used]'],
+    media: { kind:'image', src:'' },
+    problem: 'Farms across Tamil Nadu had no easy, affordable way to get aerial crop and field surveys. Renting a drone and offering surveying as a service was a fast way to test whether that demand was real.',
+    approach: 'Rented a drone and began offering agricultural surveying as a service directly to farms. [Add how clients were found and what the surveying deliverable actually was.]',
+    contribution: '[Your specific role — operations, piloting, sales, or all three.]',
+    results: 'Crossed ₹1 lakh in revenue within the first two months. [Add client count if you have it.]',
+    learned: 'The service itself was not differentiated — anyone with a drone could offer the same thing — and the imported hardware we rented was not reliable enough for consistent operation. That combination is what led to winding it down rather than scaling it, and pointed toward building better hardware instead of just operating someone else\'s.',
+    gallery: []
+  },
+  {
     id: 'botneu',
     track: 'venture',
-    year: '2025 — present',
+    year: 'Early 2025 — present',
     title: 'Botneu — WhatsApp automation for Indian businesses',
-    role: 'Founder, solo',
+    role: 'Founder, solo (after a longer search — see below)',
+    url: 'https://www.botneu.in/',
     summary: 'A micro-SaaS built largely with AI coding agents: WhatsApp Business API CRM, chatbot, order management and marketing automation. Now at ₹50K monthly revenue.',
-    metrics: [ {value:'₹50K', label:'monthly revenue'}, {value:'Solo', label:'team size'} ],
+    metrics: [ {value:'₹50K', label:'monthly revenue'}, {value:'5', label:'first paying clients'} ],
     tools: ['WhatsApp Business API','AI coding agents','[your stack]'],
     media: { kind:'image', src:'' },
     problem: 'Small Indian businesses run on WhatsApp but manage it from a personal inbox. Orders get lost in the scroll, follow-ups never happen, and there is no record of who asked for what.',
-    approach: 'Built the whole product on the WhatsApp Business API — shared agent desk, chatbot, order management, broadcast marketing — and leaned hard on AI coding agents to ship at a pace a solo founder otherwise could not sustain alongside a full-time job.',
+    approach: 'This was not the first idea after Aeroworm. I tried building a custom flight controller, then interviewed doctors, dealerships and D2C brands looking for a problem worth solving — a digital notes pad, an after-hours voice agent, a support chatbot. Each one taught me something about starting from a technology instead of a problem. WhatsApp automation was the first idea validated by actual paying demand: I onboarded five clients on broadcast messaging first, then built order management after one of them asked for it directly. Everything after that — the agent desk, the chatbot — was built with AI coding agents to ship fast enough to run this alongside a full-time job.',
     contribution: 'Everything. Product, build, sales, support.',
-    results: '₹50K in monthly revenue, reached without outside funding, while working full time. [Add customer count and retention if you track them.]',
-    learned: '[What agents were genuinely good at, and where you had to take over. This is a question people will ask you.]',
+    results: '₹50K in monthly revenue, reached without outside funding, while working full time. [Add current customer count and retention if you track them.]',
+    learned: 'Every idea that failed before this one failed for the same reason: I started from a technology I liked and went looking for a problem to attach it to. Botneu is the one that started the other way round — a client told me what to build next before I built it.',
+    gallery: []
+  },
+  {
+    id: 'nirs-dfu',
+    track: 'ai',
+    year: '2024 — 2025',
+    title: 'NIRS device for diabetic foot ulcer staging',
+    role: 'Solo developer',
+    summary: 'A near-infrared spectroscopy device that reads blood flow at the wound site to classify diabetic foot ulcer stages — funded by a ₹2.5L Tamil Nadu government innovation grant (IVP-A).',
+    metrics: [ {value:'₹2.5L', label:'IVP-A grant'}, {value:'[N]', label:'stages classified'} ],
+    tools: ['NIRS hardware','Embedded signal processing','[classification method]','Python','[CAD tool]'],
+    media: { kind:'image', src:'' },
+    problem: 'Diabetic foot ulcers are staged mostly by visual inspection, which misses what is happening under the skin — reduced blood flow is often the earliest and most clinically useful signal, and by the time an ulcer looks bad enough to reclassify by eye, amputation risk has already climbed. A cheap, non-invasive way to read perfusion at the wound site directly could catch that shift earlier.',
+    approach: 'Built a near-infrared spectroscopy device to measure blood flow characteristics at the ulcer site, then developed a classification pipeline to map those NIRS readings onto ulcer stage. [Add a sentence on the hardware — how many wavelengths/sensors, how you built the probe — and one on how the classifier works, e.g. what features from the NIRS signal it uses and what model or method sorts them into stages.]',
+    contribution: 'Solo, end to end — hardware design, signal acquisition, and the classification pipeline.',
+    results: "Selected for a ₹2.5 lakh grant under the Tamil Nadu government's IVP-A innovation program. Working prototype, bench-tested. [Add your classification accuracy and how many stages the device distinguishes, plus what you tested it against — reference data, phantom tissue, or a small patient set.]",
+    learned: '[What surprised you moving from an aerospace/robotics background into a medtech device — a hardware constraint, a regulatory consideration, or something about biological signals that behaved less cleanly than you expected.]',
+    gallery: []
+  },
+  {
+    id: 'tvs-chassis',
+    track: 'air',
+    year: 'May 2023 — Nov 2023',
+    title: 'Chassis structural analysis — TVS Motors R&D',
+    role: 'CAE Engineer, Vehicle Engineering (full-time)',
+    summary: 'Structural and chassis CAE analysis for two-wheeler platforms, using Ansys and HyperMesh in a production R&D environment.',
+    metrics: [ {value:'[N]', label:'components analysed'}, {value:'Ansys', label:'+ HyperMesh'} ],
+    tools: ['Ansys','HyperMesh','FEA','Structural analysis'],
+    media: { kind:'image', src:'' },
+    problem: '[What class of structural problem you were solving — e.g. validating chassis components against load cases before physical prototyping, or reducing weight without giving up strength margins.]',
+    approach: '[How the work actually ran — built FE models in HyperMesh, ran solves and reviewed results in Ansys, iterated with the design team against target load cases.]',
+    contribution: '[Which components or load cases were yours specifically, and where you sat in the review process.]',
+    results: '[Any concrete outcome — components cleared for the next design stage, a weight reduction achieved, a failure mode caught before physical test.]',
+    learned: 'Working structural analysis inside a production automotive R&D team, right after four years of academic and competition aerospace work, was the first place I saw how much analysis has to bend to manufacturing and cost constraints rather than pure performance.',
     gallery: []
   },
   {
     id: 'radome',
     track: 'air',
-    year: '2023',
+    year: 'Dec 2022 — May 2023',
     title: 'Draping effects in composite radome structures',
     role: 'Research project, DRDO CABS, Bangalore',
     summary: 'Analysed the composite radome of the Airbus A320 to reduce manufacturing defects, comparing E-glass against Astroquartz on strength-to-weight.',
@@ -729,17 +798,47 @@ render('all');
    Newest first within each group.
    ═══════════════════════════════════════════════════════════════ */
 const RECORD = [
-  { group:'Competitions', year:'[20XX]', track:'air',
+  { group:'Pitch competitions', year:'2023', track:'venture',
+    title:'Shark Tank, IIT Hyderabad',
+    detail:'Pitched a lightweight composite luggage concept, drawing on the DRDO radome work. Also presented at IISc Bangalore.',
+    rank:'Winner' },
+
+  { group:'Grants & funding', year:'2024', track:'ai',
+    title:'IVP-A, Tamil Nadu Government Innovation Program',
+    detail:'Awarded ₹2.5 lakh to build a NIRS-based device for diabetic foot ulcer staging.',
+    rank:'₹2.5L grant' },
+
+  { group:'Grants & funding', year:'2023 — 2025', track:'ai',
+    title:'Entrepreneur in Residence funding — MadeIt Innovation Foundation',
+    detail:'Program funding awarded as part of the EIR fellowship at MadeIt, a government-funded incubator at IIITDM Kancheepuram.',
+    rank:'₹3.6L grant' },
+
+  { group:'Grants & funding', year:'2025', track:'ai',
+    title:'Project grant — IITM Pravartak Technologies Foundation',
+    detail:'Early-phase funding for the bimanual robot manipulation project.',
+    rank:'₹4.2L grant' },
+
+  { group:'Grants & funding', year:'2025', track:'ai',
+    title:'Research grant — IITM Pravartak Technologies Foundation',
+    detail:'Follow-on funding after formally joining the Physical AI research team to scale the project.',
+    rank:'₹5L grant' },
+
+  { group:'Competitions', year:'2026', track:'ai',
+    title:'TATA Innoverse Challenge',
+    detail:'Led a team building a vision-based emergency braking system for diesel forklifts.',
+    rank:'Winner' },
+
+  { group:'Competitions', year:'2020', track:'air',
     title:'South Zone National Aeromodelling Competition',
     detail:'Run by Boeing India at IIT Madras. [One line on the aircraft and the task.]',
     rank:'Winner' },
 
-  { group:'Competitions', year:'[20XX]', track:'air',
-    title:'National Aeromodelling Competition, PSG College of Technology',
+  { group:'Competitions', year:'2021', track:'air',
+    title:'National Aeromodelling Competition, PSG Tech',
     detail:'[One line on the brief, and the field size if you remember it.]',
     rank:'1st, national' },
 
-  { group:'Competitions', year:'[20XX]', track:'air',
+  { group:'Competitions', year:'2022', track:'air',
     title:'SAE India Aerothon',
     detail:'[The mission profile and your role on the team.]',
     rank:'Top 8' },
@@ -748,6 +847,11 @@ const RECORD = [
     title:'[Other aeromodelling competitions]',
     detail:'[Add the rest here — one line each. Delete this row if you are done.]',
     rank:'[placement]' },
+
+  { group:'Programs & recognition', year:'June 2025', track:'venture',
+    title:'AI and Entrepreneurship Program, IIT Madras',
+    detail:'Shortlisted and attended. Taught by Lakshmi Shankar, former VP at Google and General Partner at Together Fund.',
+    rank:'Shortlisted' },
 
   { group:'Programs & recognition', year:'2022',
     title:'Campus Ambassador, IIT Madras',
@@ -842,11 +946,15 @@ function open(id){
   const tools = (p.tools || []).length
     ? `<section><h4>Tools</h4><div class="toolrow">${p.tools.map(x => `<span class="tool">${esc(x)}</span>`).join('')}</div></section>`
     : '';
+  const siteLink = p.url
+    ? `<p class="meta"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--air);text-decoration:underline">Visit site →</a></p>`
+    : '';
 
   drawerIn.innerHTML = `
     <button class="drawer-close" id="closeBtn">✕ Close</button>
     <h2 id="dTitle">${esc(p.title)}</h2>
     <p class="meta">${esc(t.label)} · ${esc(p.year)} · ${esc(p.role)}</p>
+    ${siteLink}
     ${mediaBlock(p)}
     ${section('Problem', p.problem)}
     ${section('Approach', p.approach)}
