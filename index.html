@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rohith P · Robotics &amp; Physical AI</title>
-<meta name="description" content="Rohith P is a robotics engineer in Chennai, India, working on physical AI: Isaac Sim digital twins, teleoperated data collection, VLA fine-tuning and motion planning for robot manipulation.">
+<meta name="description" content="Rohith P is a Senior Robotics Simulation Engineer at Quest Global in India, working on a humanoid robot project for Renesas Electronics, Japan. Physical AI: Isaac Sim digital twins, teleoperated data collection, VLA fine-tuning and motion planning.">
 <meta name="author" content="Rohith P">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Rohith P","jobTitle":"Project Associate, Robotics & Physical AI","worksFor":{"@type":"Organization","name":"IITM Pravartak Technologies Foundation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hindustan Institute of Technology & Science"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rohithperumalsamy1306/","https://github.com/Rohith-P13"]}
+{"@context":"https://schema.org","@type":"Person","name":"Rohith P","jobTitle":"Senior Robotics Simulation Engineer","worksFor":{"@type":"Organization","name":"Quest Global"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hindustan Institute of Technology & Science"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rohithperumalsamy1306/","https://github.com/Rohith-P13"]}
 </script>
 <script>
   /* apply saved theme before paint, so there is no flash */
@@ -130,6 +130,72 @@ h3.g{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;co
 .skills h3{font:600 .95rem var(--sans);margin:0 0 6px}
 .skills p{margin:0;color:var(--muted);font-size:.93rem}
 
+/* ── now line, orgs ─────────────── */
+.now{display:inline-flex;align-items:center;gap:9px;margin:-12px 0 20px!important;padding:5px 12px 5px 10px;
+  border-radius:999px;background:var(--accent-soft);color:var(--fg);font-size:.9rem}
+.now b{font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:#2fa36b;flex:none;box-shadow:0 0 0 0 rgba(47,163,107,.55);
+  animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.orgs-h{font:600 .7rem var(--sans)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:24px 0 8px!important}
+.orgs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font:600 .95rem/1.5 var(--serif);color:var(--muted)}
+.orgs small{font:500 .66rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-left:4px}
+
+/* ── mini nav ─────────────────────── */
+.mininav{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;gap:4px;align-items:center;justify-content:center;
+  padding:10px 64px 10px 16px;overflow-x:auto;scrollbar-width:none;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);transform:translateY(-110%);transition:transform .3s ease}
+.mininav::-webkit-scrollbar{display:none}
+.mininav.show{transform:none}
+.mininav a{flex:none;color:var(--muted);font-size:.86rem;padding:4px 10px;border-radius:999px}
+.mininav a:first-child{font:600 .92rem var(--serif);color:var(--fg);margin-right:8px}
+.mininav a:hover{text-decoration:none;color:var(--fg)}
+.mininav a.on{background:var(--accent-soft);color:var(--accent)}
+section{scroll-margin-top:56px}
+
+/* ── filters ──────────────────────── */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 8px}
+.filters button{font:500 .85rem var(--sans);padding:6px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--card);color:var(--muted);transition:all .2s}
+.filters button:hover{color:var(--fg);border-color:var(--faint)}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.proj[hidden]{display:none}
+.proj .thumb{transition:transform .35s ease,box-shadow .35s ease}
+.proj:hover .thumb{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+
+/* ── gallery + lightbox ──────────── */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.gallery figure{margin:0}
+.gallery .wide{grid-column:1/-1}
+.gallery button{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  cursor:zoom-in;background:var(--card)}
+.gallery img{display:block;width:100%;height:340px;object-fit:cover;transition:transform .5s ease}
+.gallery .wide img{height:auto;aspect-ratio:16/9}
+.gallery button:hover img{transform:scale(1.035)}
+.gallery figcaption{color:var(--muted);font-size:.88rem;margin-top:8px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:94vh;color:#fff;overflow:visible}
+.lightbox::backdrop{background:rgba(8,9,12,.88)}
+.lightbox img{display:block;max-width:min(96vw,1100px);max-height:84vh;margin:0 auto;border-radius:8px}
+.lightbox .cap{text-align:center;font-size:.9rem;color:#d4d6db;margin:10px 0 0}
+.lightbox button{position:fixed;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.12);color:#fff;font:400 1.7rem/44px var(--sans)}
+.lightbox button:hover{background:rgba(255,255,255,.24)}
+.lb-x{top:16px;right:16px}.lb-p{left:14px;top:50%;margin-top:-22px}.lb-n{right:14px;top:50%;margin-top:-22px}
+
+/* ── timeline ────────────────────── */
+.tl{position:relative;padding-left:22px!important}
+.tl::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;background:var(--rule)}
+.tl li{position:relative;border-bottom:0!important}
+.tl li::before{content:"";position:absolute;left:-22px;top:15px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--faint)}
+.tl li.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* ── reveal ──────────────────────── */
+.js-reveal section,.js-reveal .proj,.js-reveal .gallery figure{opacity:0;transform:translateY(14px);
+  transition:opacity .6s ease,transform .6s ease}
+.js-reveal section.in,.js-reveal .proj.in,.js-reveal .gallery figure.in{opacity:1;transform:none}
+
 footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;color:var(--faint);font-size:.84rem}
 
 @media (max-width:720px){
@@ -143,15 +209,22 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   .badge{justify-self:start}
   .news li{grid-template-columns:1fr;gap:0}
   .skills{grid-template-columns:1fr;gap:14px}
+  .gallery{grid-template-columns:1fr}
+  .gallery img{height:auto;aspect-ratio:4/3}
+  .mininav{justify-content:flex-start}
+  .lb-p,.lb-n{top:auto;bottom:18px;margin:0}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb .alt{transition:none}}
-@media print{.theme{display:none}body{background:#fff;color:#000}section{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb .alt,.gallery img,.proj .thumb,.mininav{transition:none}.pulse{animation:none}}
+@media print{.theme,.mininav,.filters{display:none}body{background:#fff;color:#000}section{break-inside:avoid}}
 </style>
 </head>
 <body>
 <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme" title="Light / dark">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
 </button>
+<nav class="mininav" id="mininav" aria-label="Sections">
+  <a href="#top">Rohith P</a><a href="#news">News</a><a href="#work">Work</a><a href="#lab">Lab</a><a href="#experience">Experience</a><a href="#honors">Honors</a>
+</nav>
 
 <div class="wrap">
 
@@ -159,15 +232,21 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 <header id="top">
   <div>
     <h1>Rohith P</h1>
-    <p class="role">Robotics &amp; Physical AI · Chennai, India</p>
+    <p class="role">Senior Robotics Simulation Engineer · Quest Global, India</p>
+    <p class="now"><span class="pulse" aria-hidden="true"></span>Now: humanoid robot project for <b>Renesas Electronics, Japan</b></p>
     <p class="lede">I build systems that have to survive contact with the physical world: first airframes, now robots.</p>
-    <p>I'm a Project Associate in robotics and physical AI at IITM Pravartak Technologies Foundation, where I build the pipeline that lets a bimanual robot run laboratory tasks on its own: a digital twin in NVIDIA Isaac Sim and Isaac Lab, teleoperated demonstrations with a Meta Quest 3, and fine-tuned Vision-Language-Action policies (π0, π0.5).</p>
-    <p>Before that I was Entrepreneur in Residence for physical AI at MadeIt Innovation Foundation (IIITDM Kancheepuram), working on GPU-accelerated motion planning with cuRobo, and a CAE engineer at TVS Motors R&amp;D. I studied aerospace engineering at Hindustan Institute of Technology &amp; Science (B.Tech, CGPA 9.07/10), which is where the habit of designing for margin came from.</p>
+    <p>I'm a Senior Robotics Simulation Engineer at <b>Quest Global</b> in India, working on a humanoid robot project for <b>Renesas Electronics, Japan</b>. Before that, at <b>IITM Pravartak Technologies Foundation</b>, I built the pipeline that lets a bimanual robot run laboratory tasks on its own: a digital twin in NVIDIA Isaac Sim and Isaac Lab, teleoperated demonstrations with a Meta Quest 3, and fine-tuned Vision-Language-Action policies (π0, π0.5).</p>
+    <p>I also contribute to robotics startups: <b>BotForge Labs</b> at IITM Pravartak, and <b>Doozy Robotics</b>, a seed-funded robotics company in Chennai.</p>
+    <p>Earlier I was Entrepreneur in Residence for physical AI at MadeIt Innovation Foundation (IIITDM Kancheepuram), working on GPU-accelerated motion planning with cuRobo, and a CAE engineer at TVS Motors R&amp;D. I studied aerospace engineering at Hindustan Institute of Technology &amp; Science (B.Tech, CGPA 9.07/10), which is where the habit of designing for margin came from.</p>
     <ul class="links">
       <li><a href="mailto:psrohith0601@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
       <li><a href="Rohith_P_Resume%20(1).pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>CV</a></li>
       <li><a href="https://www.linkedin.com/in/rohithperumalsamy1306/" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a></li>
       <li><a href="https://github.com/Rohith-P13" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+    </ul>
+    <p class="orgs-h">Worked with</p>
+    <ul class="orgs" aria-label="Organizations">
+      <li>Quest Global</li><li>Renesas Electronics <small>client</small></li><li>IITM Pravartak</li><li>BotForge Labs</li><li>Doozy Robotics</li><li>MadeIt, IIITDM</li><li>TVS Motors</li><li>DRDO CABS</li>
     </ul>
   </div>
   <div class="photo" aria-hidden="true">
@@ -181,6 +260,8 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 <section id="news" aria-labelledby="h-news">
   <h2 id="h-news">News</h2>
   <ul class="plain news">
+    <li><time>Oct 2026</time><span>Joined <b>Quest Global</b> as Senior Robotics Simulation Engineer, on a humanoid robot project for Renesas Electronics, Japan.</span></li>
+    <li><time>Aug 2026</time><span>Moved on from IITM Pravartak after the bimanual lab manipulation project.</span></li>
     <li><time>2026</time><span>Our vision-based emergency braking system for diesel forklifts <b>won the TATA Innoverse Challenge</b>.</span></li>
     <li><time>Jun 2025</time><span>Shortlisted for the AI and Entrepreneurship Program at IIT Madras.</span></li>
     <li><time>2025</time><span>Received a ₹5L research grant from IITM Pravartak to scale the bimanual manipulation project.</span></li>
@@ -208,6 +289,9 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
      Keep clips short (3 to 6 s) and small (under 2 MB). -->
 <section id="work" aria-labelledby="h-work">
   <h2 id="h-work">Selected work</h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="ai" aria-pressed="false">Physical AI</button><button type="button" data-f="air" aria-pressed="false">Aerospace</button><button type="button" data-f="v" aria-pressed="false">Med-tech</button>
+  </div>
 
   <article class="proj">
     <div class="thumb">
@@ -226,9 +310,9 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     </div>
     <div>
       <h3>Bimanual robot for autonomous lab manipulation</h3>
-      <p class="meta"><span class="tag ai">Physical AI</span>IITM Pravartak · 2025 to present</p>
+      <p class="meta"><span class="tag ai">Physical AI</span>IITM Pravartak · 2025 to 2026</p>
       <p>An end-to-end pipeline that lets a two-armed robot run laboratory tasks without a human in the loop. A digital twin of the lab in Isaac Sim and Isaac Lab models robot-environment interaction before anything touches hardware; Meta Quest 3 teleoperation captures bimanual demonstrations, including egocentric streams; and those demonstrations fine-tune π0 and π0.5 VLA policies with a Qwen VLM backbone for language-grounded reasoning.</p>
-      <p>I own the simulation environment, the teleoperation data pipeline and the VLA fine-tuning. Simulating first cut the number of real-world trials needed before deployment.</p>
+      <p>I owned the simulation environment, the teleoperation data pipeline and the VLA fine-tuning. Simulating first cut the number of real-world trials needed before deployment.</p>
       <ul class="facts"><li>Isaac Sim</li><li>Isaac Lab</li><li>π0 / π0.5</li><li>Qwen VLM</li><li>Meta Quest 3</li><li>ROS 2</li></ul>
     </div>
   </article>
@@ -314,7 +398,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     </div>
     <div>
       <h3>NIRS device for diabetic foot ulcer staging</h3>
-      <p class="meta"><span class="tag ai">Med-tech</span>Solo · 2024 to 2025</p>
+      <p class="meta"><span class="tag v">Med-tech</span>Solo · 2024 to 2025</p>
       <p>Ulcers are staged mostly by eye, which misses reduced blood flow under the skin, often the earliest useful signal. I built a near-infrared spectroscopy device that reads perfusion at the wound site, plus a pipeline that maps those readings onto ulcer stage: hardware design, signal acquisition and classification, end to end. Working prototype, bench-tested.</p>
       <ul class="facts"><li class="win">₹2.5L IVP-A grant, Govt. of Tamil Nadu</li><li>NIRS hardware</li><li>Signal processing</li><li>Python</li></ul>
     </div>
@@ -379,6 +463,17 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   </article>
 </section>
 
+<!-- ═════════════ FROM THE LAB ═════════════ -->
+<section id="lab" aria-labelledby="h-lab">
+  <h2 id="h-lab">From the lab</h2>
+  <p class="sub">Robots I've worked with. Tap a photo to open it.</p>
+  <div class="gallery">
+    <figure><button type="button" data-full="assets/img/lab-humanoid.jpg"><img src="assets/img/lab-humanoid-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="A humanoid robot arm reaching for a part on a workbench while a learned policy runs on a laptop"></button><figcaption>A humanoid reaching for a part while a learned policy runs on the laptop.</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/lab-teleop.jpg"><img src="assets/img/lab-teleop-sm.jpg" width="567" height="640" loading="lazy" decoding="async" alt="A robotics lab with a leader-arm teleoperation rig in front and humanoid robot stations behind"></button><figcaption>The lab floor: a leader-arm teleoperation rig, with humanoid stations behind.</figcaption></figure>
+    <figure class="wide"><button type="button" data-full="assets/img/lab-cameras.jpg"><img src="assets/img/lab-cameras-sm.jpg" width="640" height="406" loading="lazy" decoding="async" alt="Two camera views of a pick-and-place table with a blue bin, shown on a laptop screen"></button><figcaption>Two camera views of a pick-and-place task, as the policy sees it.</figcaption></figure>
+  </div>
+</section>
+
 <!-- ═════════════ VENTURES ═════════════ -->
 <section id="ventures" aria-labelledby="h-ventures">
   <h2 id="h-ventures">Ventures</h2>
@@ -393,8 +488,10 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 <!-- ═════════════ EXPERIENCE ═════════════ -->
 <section id="experience" aria-labelledby="h-exp">
   <h2 id="h-exp">Experience &amp; education</h2>
-  <ul class="plain rows">
-    <li><span class="when">Mar 2025 to now</span><span><b>Project Associate, Robotics &amp; Physical AI</b> · IITM Pravartak Technologies Foundation<span class="d">Bimanual manipulation for autonomous lab task execution.</span></span></li>
+  <ul class="tl plain rows">
+    <li class="cur"><span class="when">Oct 2026 to now</span><span><b>Senior Robotics Simulation Engineer</b> · Quest Global, India<span class="d">Humanoid robot project for Renesas Electronics, Japan.</span></span></li>
+    <li><span class="when">Alongside</span><span><b>Contributor</b> · BotForge Labs, IITM Pravartak<span class="d">and Doozy Robotics, a seed-funded robotics company in Chennai.</span></span></li>
+    <li><span class="when">Mar 2025 to Aug 2026</span><span><b>Project Associate, Robotics &amp; Physical AI</b> · IITM Pravartak Technologies Foundation<span class="d">Bimanual manipulation for autonomous lab task execution.</span></span></li>
     <li><span class="when">Dec 2023 to Mar 2025</span><span><b>Entrepreneur in Residence, Physical AI</b> · MadeIt Innovation Foundation, IIITDM Kancheepuram<span class="d">GPU-accelerated motion planning, perception and control integration, and product work with early-stage startups.</span></span></li>
     <li><span class="when">May 2023 to Nov 2023</span><span><b>CAE Engineer, Vehicle Engineering</b> · TVS Motors R&amp;D<span class="d">Structural and chassis analysis for two-wheeler platforms in Ansys and HyperMesh.</span></span></li>
     <li><span class="when">Dec 2022 to May 2023</span><span><b>Research project</b> · DRDO CABS, Bangalore<span class="d">Draping effects in the composite radome of the Airbus A320.</span></span></li>
@@ -450,6 +547,14 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 
 </div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <img alt="">
+  <p class="cap"></p>
+  <button type="button" class="lb-x" data-act="close" aria-label="Close">×</button>
+  <button type="button" class="lb-p" data-act="prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-n" data-act="next" aria-label="Next photo">›</button>
+</dialog>
+
 <script>
   (function(){
     var b=document.getElementById('theme'), r=document.documentElement;
@@ -458,6 +563,69 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
       r.dataset.theme = dark ? 'light' : 'dark';
       try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}
     });
+
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* scroll reveal */
+    if('IntersectionObserver' in window && !still){
+      r.classList.add('js-reveal');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });},{rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('section,.proj,.gallery figure').forEach(function(el){io.observe(el);});
+    }
+
+    /* mini nav: show after the header, mark the section in view */
+    var nav=document.getElementById('mininav'), head=document.getElementById('top');
+    var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    function onScroll(){
+      nav.classList.toggle('show', window.scrollY > head.offsetHeight*0.8);
+      var cur='';
+      document.querySelectorAll('section[id]').forEach(function(sec){
+        if(sec.getBoundingClientRect().top < innerHeight*0.35) cur=sec.id;
+      });
+      links.forEach(function(a){a.classList.toggle('on', a.getAttribute('href')==='#'+cur);});
+    }
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+    /* project filters */
+    var projs=[].slice.call(document.querySelectorAll('.proj'));
+    projs.forEach(function(p){var t=p.querySelector('.tag');
+      p.dataset.cat = t ? (t.classList.contains('ai')?'ai':t.classList.contains('air')?'air':'v') : 'v';});
+    var fbtn=[].slice.call(document.querySelectorAll('.filters button'));
+    fbtn.forEach(function(btn){btn.addEventListener('click',function(){
+      var f=btn.dataset.f;
+      fbtn.forEach(function(x){x.setAttribute('aria-pressed', x===btn?'true':'false');});
+      projs.forEach(function(p){p.hidden = !(f==='all' || p.dataset.cat===f);});
+    });});
+    /* hide a filter that would show nothing */
+    fbtn.forEach(function(btn){var f=btn.dataset.f;
+      if(f!=='all' && !projs.some(function(p){return p.dataset.cat===f;})) btn.hidden=true;});
+
+    /* lightbox */
+    var dlg=document.getElementById('lightbox');
+    var shots=[].slice.call(document.querySelectorAll('.gallery button'));
+    if(dlg && dlg.showModal){
+      var im=dlg.querySelector('img'), cap=dlg.querySelector('.cap'), at=0;
+      function show(i){at=(i+shots.length)%shots.length;var b=shots[at],t=b.querySelector('img');
+        im.src=b.dataset.full; im.alt=t.alt; cap.textContent=b.parentNode.querySelector('figcaption').textContent;}
+      shots.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+      dlg.addEventListener('click',function(e){
+        var a=e.target.dataset && e.target.dataset.act;
+        if(a==='close' || e.target===dlg) dlg.close();
+        else if(a==='prev') show(at-1);
+        else if(a==='next') show(at+1);
+      });
+      dlg.addEventListener('keydown',function(e){
+        if(e.key==='ArrowLeft') show(at-1); else if(e.key==='ArrowRight') show(at+1);
+      });
+      var x0=null;
+      dlg.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+      dlg.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+        if(Math.abs(dx)>40) show(at+(dx<0?1:-1)); x0=null;});
+    } else {
+      shots.forEach(function(b){b.addEventListener('click',function(){location.href=b.dataset.full;});});
+    }
   })();
 </script>
 </body>
