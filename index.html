@@ -167,6 +167,8 @@ section{scroll-margin-top:56px}
 /* ── gallery + lightbox ──────────── */
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .gallery figure{margin:0}
+.gallery.ev img{height:240px}
+#lab h3.g{margin-top:30px}
 .gallery .wide{grid-column:1/-1}
 .gallery button{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;
   cursor:zoom-in;background:var(--card)}
@@ -261,6 +263,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   <h2 id="h-news">News</h2>
   <ul class="plain news">
     <li><time>Oct 2026</time><span>Joined <b>Quest Global</b> as Senior Robotics Simulation Engineer, on a humanoid robot project for Renesas Electronics, Japan.</span></li>
+    <li><time>Sep 2026</time><span>Invited to attend the <b>NVIDIA Physical AI Workshop</b> at IISc Bangalore.</span></li>
     <li><time>Aug 2026</time><span>Moved on from IITM Pravartak after the bimanual lab manipulation project.</span></li>
     <li><time>2026</time><span>Our vision-based emergency braking system for diesel forklifts <b>won the TATA Innoverse Challenge</b>.</span></li>
     <li><time>Jun 2025</time><span>Shortlisted for the AI and Entrepreneurship Program at IIT Madras.</span></li>
@@ -466,11 +469,16 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 <!-- ═════════════ FROM THE LAB ═════════════ -->
 <section id="lab" aria-labelledby="h-lab">
   <h2 id="h-lab">From the lab</h2>
-  <p class="sub">Robots I've worked with. Tap a photo to open it.</p>
+  <p class="sub">Robots I've worked with, and events. Tap a photo to open it.</p>
   <div class="gallery">
     <figure><button type="button" data-full="assets/img/lab-humanoid.jpg"><img src="assets/img/lab-humanoid-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="A humanoid robot arm reaching for a part on a workbench while a learned policy runs on a laptop"></button><figcaption>A humanoid reaching for a part while a learned policy runs on the laptop.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/lab-teleop.jpg"><img src="assets/img/lab-teleop-sm.jpg" width="567" height="640" loading="lazy" decoding="async" alt="A robotics lab with a leader-arm teleoperation rig in front and humanoid robot stations behind"></button><figcaption>The lab floor: a leader-arm teleoperation rig, with humanoid stations behind.</figcaption></figure>
     <figure class="wide"><button type="button" data-full="assets/img/lab-cameras.jpg"><img src="assets/img/lab-cameras-sm.jpg" width="640" height="406" loading="lazy" decoding="async" alt="Two camera views of a pick-and-place table with a blue bin, shown on a laptop screen"></button><figcaption>Two camera views of a pick-and-place task, as the policy sees it.</figcaption></figure>
+  </div>
+  <h3 class="g">Physical AI Workshop · IISc Bangalore · 30 Sep 2026</h3>
+  <div class="gallery ev">
+    <figure><button type="button" data-full="assets/img/event-badge.jpg"><img src="assets/img/event-badge-sm.jpg" width="640" height="621" loading="lazy" decoding="async" alt="NVIDIA lanyard and attendee badge reading Rohith P"></button><figcaption>My attendee badge at the NVIDIA Physical AI Workshop.</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-isaac-lab-arena.jpg"><img src="assets/img/event-isaac-lab-arena-sm.jpg" width="640" height="358" loading="lazy" decoding="async" alt="Workshop slide introducing Isaac Lab Arena: composable tasks, scalable scenes and policy-agnostic evaluation"></button><figcaption>The Isaac Lab Arena session.</figcaption></figure>
   </div>
 </section>
 
@@ -523,6 +531,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 
   <h3 class="g">Programs &amp; certifications</h3>
   <ul class="plain rows">
+    <li><span class="when">Sep 2026</span><span><b>NVIDIA Physical AI Workshop, IISc Bangalore</b> · invited attendee</span></li>
     <li><span class="when">Jun 2025</span><span><b>AI and Entrepreneurship Program, IIT Madras</b> · shortlisted</span></li>
     <li><span class="when">2022</span><span><b>Campus Ambassador, IIT Madras</b></span></li>
     <li><span class="when">2022</span><span><b>Campuspreneur Workshop, AIC IIT Delhi</b></span></li>
