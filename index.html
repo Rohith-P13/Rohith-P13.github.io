@@ -329,6 +329,18 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 
   <article class="proj">
     <div class="thumb">
+      <video src="assets/video/so101-act.mp4" poster="assets/img/so101-act-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SO-101 robot arm running an ACT policy on its own"></video>
+    </div>
+    <div>
+      <h3>SO-101 arm with an ACT policy</h3>
+      <p class="meta"><span class="tag ai">Physical AI</span>Personal side project</p>
+      <p>A low-cost SO-101 arm I build and train in my free time. It runs an ACT (Action Chunking with Transformers) imitation-learning policy, and the clip shows the arm acting on its own, with no one teleoperating it.</p>
+      <ul class="facts"><li>SO-101</li><li>ACT</li><li>Imitation learning</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
       <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a T-shaped block with several candidate action paths">
         <rect width="200" height="150" fill="var(--card)"/>
         <g fill="none" stroke="var(--ill-accent)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".75">
@@ -585,6 +597,9 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     });
 
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* respect reduced motion for clips */
+    if(still) document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});
 
     /* scroll reveal */
     if('IntersectionObserver' in window && !still){
