@@ -168,6 +168,8 @@ section{scroll-margin-top:56px}
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .gallery figure{margin:0}
 .gallery.ev img{height:240px}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.gallery.three img{height:260px}
 #lab h3.g{margin-top:30px}
 .gallery .wide{grid-column:1/-1}
 .gallery button{display:block;width:100%;padding:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;
@@ -213,6 +215,8 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   .skills{grid-template-columns:1fr;gap:14px}
   .gallery{grid-template-columns:1fr}
   .gallery img{height:auto;aspect-ratio:4/3}
+  .gallery.three{grid-template-columns:1fr}
+  .gallery.ev img,.gallery.three img{height:auto;aspect-ratio:4/3}
   .mininav{justify-content:flex-start}
   .lb-p,.lb-n{top:auto;bottom:18px;margin:0}
 }
@@ -265,6 +269,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     <li><time>Oct 2026</time><span>Joined <b>Quest Global</b> as Senior Robotics Simulation Engineer, on a humanoid robot project for Renesas Electronics, Japan.</span></li>
     <li><time>Sep 2026</time><span>Invited to attend the <b>NVIDIA Physical AI Workshop</b> at IISc Bangalore.</span></li>
     <li><time>Aug 2026</time><span>Moved on from IITM Pravartak after the bimanual lab manipulation project.</span></li>
+    <li><time>May 2026</time><span>Attended the <b>ARTPARK open house</b> at IISc Bangalore.</span></li>
     <li><time>2026</time><span>Our vision-based emergency braking system for diesel forklifts <b>won the TATA Innoverse Challenge</b>.</span></li>
     <li><time>Jun 2025</time><span>Shortlisted for the AI and Entrepreneurship Program at IIT Madras.</span></li>
     <li><time>2025</time><span>Received a ₹5L research grant from IITM Pravartak to scale the bimanual manipulation project.</span></li>
@@ -479,6 +484,12 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   <div class="gallery ev">
     <figure><button type="button" data-full="assets/img/event-badge.jpg"><img src="assets/img/event-badge-sm.jpg" width="640" height="621" loading="lazy" decoding="async" alt="NVIDIA lanyard and attendee badge reading Rohith P"></button><figcaption>My attendee badge at the NVIDIA Physical AI Workshop.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/event-isaac-lab-arena.jpg"><img src="assets/img/event-isaac-lab-arena-sm.jpg" width="640" height="358" loading="lazy" decoding="async" alt="Workshop slide introducing Isaac Lab Arena: composable tasks, scalable scenes and policy-agnostic evaluation"></button><figcaption>The Isaac Lab Arena session.</figcaption></figure>
+  </div>
+  <h3 class="g">ARTPARK open house · IISc Bangalore · 14 May 2026</h3>
+  <div class="gallery ev three">
+    <figure><button type="button" data-full="assets/img/event-artpark-humanoid.jpg"><img src="assets/img/event-artpark-humanoid-sm.jpg" width="479" height="640" loading="lazy" decoding="async" alt="A humanoid robot walking on the floor of a large test bay"></button><figcaption>A humanoid walking in the test bay.</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-artpark-manipulators.jpg"><img src="assets/img/event-artpark-manipulators-sm.jpg" width="490" height="640" loading="lazy" decoding="async" alt="Bimanual mobile manipulators and robot arms set up on tables at an open house"></button><figcaption>Bimanual mobile manipulators on show.</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-artpark-lab.jpg"><img src="assets/img/event-artpark-lab-sm.jpg" width="640" height="610" loading="lazy" decoding="async" alt="A robotics lab with robot arms, seen through a glass partition"></button><figcaption>A robot lab, seen through the glass.</figcaption></figure>
   </div>
 </section>
 
