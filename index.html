@@ -3,1030 +3,462 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- ══ EDIT ME ═══════════════════════════════════════════════════════ -->
-<title>Rohith P — Physical AI &amp; Robotics</title>
-<meta name="description" content="Rohith P — physical AI and robotics engineer. Bimanual manipulation, sim-to-real, VLA policies. Aerospace B.Tech.">
-<!-- ═════════════════════════════════════════════════════════════════ -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
+<title>Rohith P · Robotics &amp; Physical AI</title>
+<meta name="description" content="Rohith P is a robotics engineer in Chennai, India, working on physical AI: Isaac Sim digital twins, teleoperated data collection, VLA fine-tuning and motion planning for robot manipulation.">
+<meta name="author" content="Rohith P">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Rohith P · Robotics &amp; Physical AI">
+<meta property="og:description" content="Robot learning, sim-to-real and bimanual manipulation. Isaac Sim, Isaac Lab, VLA fine-tuning, cuRobo.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Rohith P","jobTitle":"Project Associate, Robotics & Physical AI","worksFor":{"@type":"Organization","name":"IITM Pravartak Technologies Foundation"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hindustan Institute of Technology & Science"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rohithperumalsamy1306/","https://github.com/Rohith-P13"]}
+</script>
+<script>
+  /* apply saved theme before paint, so there is no flash */
+  (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
 <style>
 :root{
-  --paper:#F1F3F4;
-  --paper-2:#FBFCFC;
-  --ink:#0F1A21;
-  --grid:#DDE3E5;
-  --rule:#C4CDD1;
-  --muted:#5C6B73;
-
-  /* Three data series — one per track of your work */
-  --air:#1F3FD4;      /* aerospace / flight */
-  --ai:#0E7C86;       /* physical AI / robotics */
-  --venture:#B4741A;  /* ventures / entrepreneurship */
-
-  --display:"IBM Plex Sans Condensed",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-
-  --pad:clamp(20px,5vw,72px);
-  --maxw:1180px;
+  --bg:#fbfaf7; --fg:#1c1d21; --muted:#5d6068; --faint:#8a8d95;
+  --rule:#e6e3dc; --card:#ffffff; --accent:#1b4fa0; --accent-soft:#e8eef8;
+  --ill:#2a2d34; --ill-accent:#1b4fa0; --ill-soft:#d9e2f1;
+  --tag-ai:#1b4fa0; --tag-air:#a1521b; --tag-v:#2f7a4f;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-
+:root[data-theme="dark"]{
+  --bg:#0f1115; --fg:#e7e7ea; --muted:#a3a6ae; --faint:#7d818a;
+  --rule:#262a31; --card:#161920; --accent:#8db4ff; --accent-soft:#1a2436;
+  --ill:#c9ccd3; --ill-accent:#8db4ff; --ill-soft:#25324a;
+  --tag-ai:#8db4ff; --tag-air:#f0a46b; --tag-v:#79cf9c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --fg:#e7e7ea; --muted:#a3a6ae; --faint:#7d818a;
+    --rule:#262a31; --card:#161920; --accent:#8db4ff; --accent-soft:#1a2436;
+    --ill:#c9ccd3; --ill-accent:#8db4ff; --ill-soft:#25324a;
+    --tag-ai:#8db4ff; --tag-air:#f0a46b; --tag-v:#79cf9c;
+  }
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px,transparent 1px),
-    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:26px 26px;
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-img,svg,video,iframe{max-width:100%;display:block}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--air);outline-offset:3px;border-radius:2px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.theme{position:fixed;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--rule);background:var(--card);color:var(--muted);cursor:pointer;
+  display:grid;place-items:center}
+.theme:hover{color:var(--fg)}
+.theme svg{width:18px;height:18px}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+/* ── header ───────────────────────── */
+header{display:grid;grid-template-columns:1fr 200px;gap:44px;align-items:center;padding:72px 0 40px}
+h1{font:600 2.6rem/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+.role{color:var(--muted);margin:0 0 22px;font-size:1.02rem}
+header p{margin:0 0 14px}
+.lede{font:1.22rem/1.45 var(--serif);color:var(--fg);margin-bottom:18px!important}
+.links{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1px solid var(--rule);
+  border-radius:999px;color:var(--fg);font-size:.92rem;background:var(--card)}
+.links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.links svg{width:15px;height:15px;flex:none}
+.photo{position:relative;width:200px;height:200px;border-radius:50%;overflow:hidden;
+  background:linear-gradient(145deg,var(--accent-soft),var(--rule));display:grid;place-items:center;
+  box-shadow:0 1px 0 var(--rule),0 12px 32px -18px rgba(0,0,0,.35)}
+.photo span{font:600 3.4rem var(--serif);color:var(--accent);letter-spacing:-.02em}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* ── shared type ─────────────────────────────────────────────── */
-.eyebrow{
-  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 14px;
-}
-.h2{
-  font-family:var(--display);font-weight:700;
-  font-size:clamp(28px,4vw,44px);line-height:1.03;
-  letter-spacing:-.015em;margin:0 0 8px;
-}
-.lede{color:var(--muted);max-width:62ch;margin:0}
+/* ── sections ─────────────────────── */
+section{padding:30px 0 10px;border-top:1px solid var(--rule)}
+h2{font:600 1.45rem/1.2 var(--serif);margin:0 0 18px}
+.sub{color:var(--muted);margin:-8px 0 22px}
+ul.plain{list-style:none;padding:0;margin:0}
 
-/* ── top bar ─────────────────────────────────────────────────── */
-.topbar{
-  position:sticky;top:0;z-index:40;
-  backdrop-filter:blur(9px);
-  background:color-mix(in srgb,var(--paper) 86%,transparent);
-  border-bottom:1px solid var(--rule);
-}
-.topbar-in{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;height:56px;
-}
-.mark{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.mark b{font-weight:500}
-.navlinks{display:flex;gap:22px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
-.navlinks a{text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:1px solid transparent}
-.navlinks a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-@media(max-width:720px){.navlinks{display:none}}
+.news li{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:5px 0}
+.news time{color:var(--faint);font:.86rem/1.9 var(--mono)}
 
-/* ── hero ────────────────────────────────────────────────────── */
-.hero{padding:clamp(48px,9vw,104px) 0 clamp(40px,7vw,80px)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,56px);align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.qs{margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{position:relative;padding:0 0 14px 34px;counter-increment:q}
+.qs li::before{content:counter(q);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font:600 .78rem/22px var(--sans);text-align:center}
+.qs strong{font-weight:600}
+.qs span{color:var(--muted);display:block;font-size:.95rem}
 
-.hero h1{
-  font-family:var(--display);font-weight:700;
-  font-size:clamp(44px,8.2vw,86px);line-height:.94;
-  letter-spacing:-.03em;margin:0 0 18px;
-}
-.hero-role{
-  font-size:clamp(17px,2.2vw,21px);line-height:1.45;
-  max-width:34ch;margin:0 0 22px;
-}
-.hero-role em{font-style:normal;border-bottom:2px solid var(--air);padding-bottom:1px}
-.hero-note{color:var(--muted);max-width:46ch;margin:0 0 30px;font-size:15px}
+/* ── projects ─────────────────────── */
+.proj{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:20px 0;border-bottom:1px dashed var(--rule)}
+.proj:last-child{border-bottom:0}
+.thumb{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--card);
+  border:1px solid var(--rule)}
+.thumb img,.thumb video,.thumb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.thumb picture{position:absolute;inset:0}
+.thumb .alt{opacity:0;transition:opacity .35s ease}
+.proj:hover .thumb .alt,.proj:focus-within .thumb .alt{opacity:1}
+.thumb svg{color:var(--ill)}
+.proj h3{font:600 1.08rem/1.35 var(--sans);margin:0 0 3px}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.meta .tag{display:inline-block;font:600 .68rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 7px;border-radius:4px;margin-right:8px;vertical-align:1px;border:1px solid currentColor}
+.tag.ai{color:var(--tag-ai)} .tag.air{color:var(--tag-air)} .tag.v{color:var(--tag-v)}
+.proj p{margin:0 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.facts li{font-size:.8rem;color:var(--muted);background:var(--accent-soft);padding:3px 9px;border-radius:999px}
+.facts li.win{color:var(--accent);font-weight:600}
+.plinks{font-size:.92rem;margin-top:8px}
+.plinks a+a::before{content:"·";color:var(--faint);margin:0 8px;display:inline-block}
 
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{
-  font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
-  text-decoration:none;padding:12px 20px;border:1px solid var(--ink);
-  background:var(--ink);color:var(--paper-2);transition:transform .16s ease,background .16s ease;
-}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--air)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{box-shadow:3px 3px 0 var(--ink)}
+/* ── experience / honors ──────────── */
+.rows li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rows li:last-child{border-bottom:0}
+.rows .when{color:var(--faint);font:.84rem/1.9 var(--mono)}
+.rows b{font-weight:600}
+.rows .d{display:block;color:var(--muted);font-size:.94rem}
+.honors li{grid-template-columns:150px 1fr auto}
+.badge{align-self:center;font:600 .78rem var(--sans);color:var(--accent);white-space:nowrap}
+.total{font:1.05rem/1.5 var(--serif);margin:0 0 16px;color:var(--muted)}
+.total b{color:var(--fg);font-weight:600}
+h3.g{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:22px 0 4px}
 
-/* hero plot */
-.plot{border:1px solid var(--rule);background:var(--paper-2);padding:14px}
-.plot-cap{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);display:flex;justify-content:space-between;margin-top:10px;
-}
-.trace{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.9s cubic-bezier(.4,0,.2,1) .25s forwards}
-.trace-proj{opacity:0;animation:fade .8s ease 2s forwards}
-.dot{opacity:0;animation:fade .5s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skills h3{font:600 .95rem var(--sans);margin:0 0 6px}
+.skills p{margin:0;color:var(--muted);font-size:.93rem}
 
-/* ── generic block spacing ───────────────────────────────────── */
-.block{padding:clamp(52px,8vw,96px) 0;border-top:1px solid var(--rule)}
-.block-head{margin-bottom:clamp(28px,4vw,44px)}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;color:var(--faint);font-size:.84rem}
 
-/* ── trajectory / timeline ───────────────────────────────────── */
-.tl{position:relative;padding-left:34px}
-.tl::before{
-  content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;
-  background:linear-gradient(var(--air),var(--ai),var(--venture));opacity:.32;
+@media (max-width:720px){
+  header{grid-template-columns:1fr;gap:22px;padding:56px 0 30px}
+  .photo{order:-1;width:120px;height:120px}
+  .photo span{font-size:2.2rem}
+  h1{font-size:2.1rem}
+  .proj{grid-template-columns:1fr;gap:12px}
+  .thumb{max-width:420px}
+  .rows li,.honors li{grid-template-columns:1fr;gap:2px}
+  .badge{justify-self:start}
+  .news li{grid-template-columns:1fr;gap:0}
+  .skills{grid-template-columns:1fr;gap:14px}
 }
-.tl-item{position:relative;padding:0 0 30px}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{
-  content:"";position:absolute;left:-34px;top:7px;width:12px;height:12px;
-  border-radius:50%;background:var(--paper);border:2px solid var(--ink);
-}
-.tl-item.is-now::before{background:var(--air);border-color:var(--air);box-shadow:0 0 0 4px color-mix(in srgb,var(--air) 18%,transparent)}
-.tl-item.is-next::before{border-style:dashed;border-color:var(--muted)}
-.tl-when{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
-.tl-what{font-family:var(--display);font-weight:600;font-size:20px;margin:2px 0 3px}
-.tl-where{color:var(--muted);font-size:15px;margin:0}
-
-/* ── legend / filters ────────────────────────────────────────── */
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
-  padding:7px 13px;border:1px solid var(--rule);background:var(--paper-2);
-  cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:8px;
-}
-.chip .swatch{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--c,var(--muted))}
-.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper-2)}
-.chip[data-track="air"]{--c:var(--air)}.chip[data-track="ai"]{--c:var(--ai)}.chip[data-track="venture"]{--c:var(--venture)}
-
-/* ── project cards ───────────────────────────────────────────── */
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
-@media(max-width:820px){.cards{grid-template-columns:1fr}}
-
-.card{
-  border:1px solid var(--rule);background:var(--paper-2);
-  display:flex;flex-direction:column;text-align:left;
-  cursor:pointer;padding:0;font:inherit;color:inherit;
-  transition:transform .18s ease,box-shadow .18s ease;
-}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 0 -6px var(--seriescolor,var(--ink))}
-.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--grid)}
-.card-media img{width:100%;height:100%;object-fit:cover}
-.card-media .ph{
-  width:100%;height:100%;display:grid;place-items:center;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;
-}
-.playbadge{
-  position:absolute;left:12px;bottom:12px;
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
-  background:var(--ink);color:var(--paper-2);padding:5px 9px;
-}
-.card-body{padding:16px 18px 20px;flex:1;display:flex;flex-direction:column}
-.card-tag{
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--seriescolor,var(--muted));display:flex;gap:10px;align-items:center;
-}
-.card-tag .swatch{width:8px;height:8px;border-radius:50%;background:currentColor}
-.card h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.15;margin:8px 0 6px}
-.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
-.metrics{display:flex;gap:20px;margin-top:auto;padding-top:12px;border-top:1px solid var(--grid)}
-.metric b{display:block;font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
-.metric span{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-
-.empty{
-  grid-column:1/-1;border:1px dashed var(--rule);padding:34px;text-align:center;
-  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);
-}
-
-/* ── case study drawer ───────────────────────────────────────── */
-.scrim{
-  position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--ink) 55%,transparent);
-  display:none;
-}
-.scrim.open{display:block}
-.drawer{
-  position:fixed;inset:0 0 0 auto;z-index:61;width:min(680px,100%);
-  background:var(--paper-2);border-left:1px solid var(--rule);
-  overflow-y:auto;transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
-}
-.drawer.open{transform:none}
-.drawer-in{padding:clamp(22px,4vw,40px)}
-.drawer-close{
-  position:sticky;top:0;margin-left:auto;display:block;
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--ink);color:var(--paper-2);border:0;padding:9px 14px;cursor:pointer;
-}
-.drawer h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,4.4vw,38px);line-height:1.05;margin:14px 0 6px;letter-spacing:-.02em}
-.drawer .meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
-.drawer section{margin:26px 0}
-.drawer section h4{
-  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 7px;padding-bottom:6px;border-bottom:1px solid var(--grid);
-}
-.drawer section p{margin:0;font-size:15.5px}
-.toolrow{display:flex;flex-wrap:wrap;gap:7px}
-.tool{font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid var(--rule);color:var(--muted)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.gallery img{border:1px solid var(--rule);aspect-ratio:4/3;object-fit:cover;width:100%}
-.embed{position:relative;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--rule);cursor:pointer;overflow:hidden}
-.embed img{width:100%;height:100%;object-fit:cover;opacity:.82}
-.embed .play{
-  position:absolute;inset:0;display:grid;place-items:center;
-}
-.embed .play span{
-  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--paper-2);color:var(--ink);padding:11px 18px;
-}
-.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-/* ── research + toolkit ──────────────────────────────────────── */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,54px)}
-@media(max-width:820px){.two{grid-template-columns:1fr}}
-.qbox{border-left:2px solid var(--air);padding:2px 0 2px 18px;margin:0 0 20px}
-.qbox p{margin:0}
-.qbox .q{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.25;margin-bottom:5px}
-.qbox .a{color:var(--muted);font-size:15px}
-.qbox:nth-child(2){border-color:var(--ai)}
-.qbox:nth-child(3){border-color:var(--venture)}
-
-.tool-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
-.tool-col ul{list-style:none;margin:0 0 26px;padding:0;font-family:var(--mono);font-size:13px}
-.tool-col li{padding:5px 0;border-bottom:1px dotted var(--grid);display:flex;justify-content:space-between;gap:14px}
-.tool-col li span{color:var(--muted);font-size:11px;letter-spacing:.05em}
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
-@media(max-width:760px){.tools-grid{grid-template-columns:1fr}}
-
-/* ── record: achievements & competitions ─────────────────────── */
-.rec-group{margin-bottom:34px}
-.rec-group:last-child{margin-bottom:0}
-.rec-group > h4{
-  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--muted);margin:0;padding-bottom:9px;border-bottom:1px solid var(--rule);
-  display:flex;justify-content:space-between;gap:12px;
-}
-.rec{
-  display:grid;grid-template-columns:72px 1fr auto;gap:20px;align-items:baseline;
-  padding:15px 0;border-bottom:1px dotted var(--grid);
-}
-.rec-year{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
-.rec-main strong{font-family:var(--display);font-weight:600;font-size:17.5px;line-height:1.2;display:block}
-.rec-main span{color:var(--muted);font-size:14.5px;display:block;margin-top:3px}
-.rec-rank{
-  font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
-  border:1px solid var(--c,var(--rule));color:var(--c,var(--muted));
-  padding:5px 10px;white-space:nowrap;
-}
-@media(max-width:640px){
-  .rec{grid-template-columns:1fr auto;gap:10px}
-  .rec-year{grid-column:1/-1;order:-1}
-}
-
-/* ── contact ─────────────────────────────────────────────────── */
-.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.clink{
-  font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-decoration:none;
-  border:1px solid var(--rule);background:var(--paper-2);padding:12px 17px;
-  display:inline-flex;gap:9px;align-items:center;
-}
-.clink:hover{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
-.clink b{font-weight:500}
-.clink span{color:var(--muted)}
-footer{border-top:1px solid var(--rule);padding:26px 0 40px}
-footer p{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin:0}
-
-/* ── reveal ──────────────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
-.rv.in{opacity:1;transform:none}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-  .rv{opacity:1;transform:none}
-  .trace{stroke-dashoffset:0}
-  .trace-proj,.dot{opacity:1}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb .alt{transition:none}}
+@media print{.theme{display:none}body{background:#fff;color:#000}section{break-inside:avoid}}
 </style>
 </head>
 <body>
+<button class="theme" id="theme" type="button" aria-label="Switch light or dark theme" title="Light / dark">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <!-- EDIT ME: your initials + surname -->
-    <a class="mark" href="#top">▲ <b>ROHITH P</b></a>
-    <nav class="navlinks">
-      <a href="#path">Path</a>
-      <a href="#work">Work</a>
-      <a href="#record">Record</a>
-      <a href="#research">Research</a>
-      <a href="#toolkit">Toolkit</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<div class="wrap">
+
+<!-- ═════════════ HEADER ═════════════ -->
+<header id="top">
+  <div>
+    <h1>Rohith P</h1>
+    <p class="role">Robotics &amp; Physical AI · Chennai, India</p>
+    <p class="lede">I build systems that have to survive contact with the physical world: first airframes, now robots.</p>
+    <p>I'm a Project Associate in robotics and physical AI at IITM Pravartak Technologies Foundation, where I build the pipeline that lets a bimanual robot run laboratory tasks on its own: a digital twin in NVIDIA Isaac Sim and Isaac Lab, teleoperated demonstrations with a Meta Quest 3, and fine-tuned Vision-Language-Action policies (π0, π0.5).</p>
+    <p>Before that I was Entrepreneur in Residence for physical AI at MadeIt Innovation Foundation (IIITDM Kancheepuram), working on GPU-accelerated motion planning with cuRobo, and a CAE engineer at TVS Motors R&amp;D. I studied aerospace engineering at Hindustan Institute of Technology &amp; Science (B.Tech, CGPA 9.07/10), which is where the habit of designing for margin came from.</p>
+    <ul class="links">
+      <li><a href="mailto:psrohith0601@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+      <li><a href="Rohith_P_Resume%20(1).pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>CV</a></li>
+      <li><a href="https://www.linkedin.com/in/rohithperumalsamy1306/" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a></li>
+      <li><a href="https://github.com/Rohith-P13" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+    </ul>
+  </div>
+  <div class="photo" aria-hidden="true">
+    <span>RP</span>
+    <!-- Add your photo as assets/img/photo.jpg (square, ~600×600). Until then the initials show. -->
+    <img src="assets/img/photo.jpg" alt="" onerror="this.remove()">
   </div>
 </header>
 
-<main id="top">
+<!-- ═════════════ NEWS ═════════════ -->
+<section id="news" aria-labelledby="h-news">
+  <h2 id="h-news">News</h2>
+  <ul class="plain news">
+    <li><time>2026</time><span>Our vision-based emergency braking system for diesel forklifts <b>won the TATA Innoverse Challenge</b>.</span></li>
+    <li><time>Jun 2025</time><span>Shortlisted for the AI and Entrepreneurship Program at IIT Madras.</span></li>
+    <li><time>2025</time><span>Received a ₹5L research grant from IITM Pravartak to scale the bimanual manipulation project.</span></li>
+    <li><time>Mar 2025</time><span>Joined IITM Pravartak Technologies Foundation as Project Associate, Robotics &amp; Physical AI.</span></li>
+  </ul>
+</section>
 
-<!-- ══ HERO ══════════════════════════════════════════════════════ -->
-<section class="hero wrap">
-  <div class="hero-grid">
-    <div>
-      <p class="eyebrow">Physical AI &amp; robotics · Chennai, India · Aerospace B.Tech 2019–2023</p>
-      <h1>Rohith P</h1>
-      <p class="hero-role">I build systems that have to survive contact with the <em>physical world</em> — first airframes, now robots.</p>
-      <p class="hero-note">Project Associate in robotics and physical AI at IITM Pravartak, teaching a bimanual robot to run laboratory tasks on its own. Aerospace by training, which is where the habit of designing for margin came from. Looking toward graduate research in robot learning.</p>
-      <div class="cta-row">
-        <a class="btn" href="#work">See the work</a>
-        <a class="btn ghost" href="Rohith_P_Resume (1).pdf" download>Download CV</a>
-      </div>
-    </div>
+<!-- ═════════════ RESEARCH ═════════════ -->
+<section id="research" aria-labelledby="h-research">
+  <h2 id="h-research">Research</h2>
+  <p class="sub">I'm interested in robot learning, sim-to-real transfer, and the verification of learned control. Three questions my work keeps walking me into:</p>
+  <ol class="qs">
+    <li><strong>Where does sim-to-real actually break, and can we know beforehand?</strong>
+      <span>I build Isaac Sim digital twins to cut trials on real hardware, but the gap that survives is rarely where I expected. I want to find the fragile parts of a transfer before deployment.</span></li>
+    <li><strong>How far past its demonstrations can a VLA policy go?</strong>
+      <span>Fine-tuned π0 and π0.5 hold up until the task shifts slightly. What is language grounding really buying, and where does it stop?</span></li>
+    <li><strong>What does aerospace certification discipline owe robot learning?</strong>
+      <span>Margin, failure-mode analysis and redundancy are not optional in structures. Almost none of that practice has reached learned policies yet.</span></li>
+  </ol>
+</section>
 
-    <figure class="plot" style="margin:0">
-      <svg viewBox="0 0 520 320" role="img" aria-label="A plotted trajectory from a 2019 aerospace degree through physical AI work to a projected research position.">
-        <g stroke="var(--grid)" stroke-width="1">
-          <line x1="52" y1="40"  x2="500" y2="40"/>
-          <line x1="52" y1="110" x2="500" y2="110"/>
-          <line x1="52" y1="180" x2="500" y2="180"/>
-          <line x1="52" y1="250" x2="500" y2="250"/>
-          <line x1="140" y1="26" x2="140" y2="270"/>
-          <line x1="228" y1="26" x2="228" y2="270"/>
-          <line x1="316" y1="26" x2="316" y2="270"/>
-          <line x1="404" y1="26" x2="404" y2="270"/>
+<!-- ═════════════ SELECTED WORK ═════════════
+     To add a video thumbnail later, replace the <svg> or <img> inside .thumb with:
+     <video src="assets/video/clip.mp4" autoplay muted loop playsinline poster="assets/img/clip.jpg"></video>
+     Keep clips short (3 to 6 s) and small (under 2 MB). -->
+<section id="work" aria-labelledby="h-work">
+  <h2 id="h-work">Selected work</h2>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of two robot arms over a lab rack">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <rect x="58" y="112" width="84" height="10" rx="2" fill="var(--ill-soft)"/>
+        <g fill="none" stroke="var(--ill-accent)" stroke-width="2"><rect x="88" y="92" width="7" height="20" rx="2"/><rect x="99" y="88" width="7" height="24" rx="2"/><rect x="110" y="94" width="7" height="18" rx="2"/></g>
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 132 V102 L48 70 L80 66 L94 80"/><path d="M172 132 V102 L152 70 L120 66 L108 78"/>
         </g>
-        <g stroke="var(--ink)" stroke-width="1.5">
-          <line x1="52" y1="26" x2="52" y2="270"/>
-          <line x1="52" y1="270" x2="500" y2="270"/>
-        </g>
-        <path class="trace" d="M52 258 C 130 250, 170 214, 210 186 S 300 140, 360 96"
-              fill="none" stroke="var(--air)" stroke-width="2.5" stroke-linecap="round"/>
-        <path class="trace-proj" d="M360 96 C 400 74, 440 56, 492 40"
-              fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
-        <circle class="dot" style="animation-delay:.7s"  cx="52"  cy="258" r="4.5" fill="var(--air)"/>
-        <circle class="dot" style="animation-delay:1.2s" cx="210" cy="186" r="4.5" fill="var(--air)"/>
-        <circle class="dot" style="animation-delay:1.7s" cx="360" cy="96"  r="6"   fill="var(--ai)"/>
-        <circle class="dot" style="animation-delay:2.3s" cx="492" cy="40"  r="5"   fill="none" stroke="var(--muted)" stroke-width="2"/>
-        <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)" letter-spacing="1">
-          <text x="52"  y="288">2019</text>
-          <text x="196" y="288">2023</text>
-          <text x="344" y="288">NOW</text>
-          <text x="452" y="288">NEXT</text>
-          <text x="66"  y="248">AEROSPACE</text>
-          <text x="224" y="176">DRDO CABS</text>
-          <text x="272" y="86" fill="var(--ai)">PHYSICAL AI</text>
-          <text x="404" y="30">RESEARCH</text>
-        </g>
-        <text x="14" y="160" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)"
-              letter-spacing="1.5" transform="rotate(-90 14 160)" text-anchor="middle">SCOPE →</text>
+        <g fill="var(--card)" stroke="currentColor" stroke-width="2.2"><circle cx="28" cy="102" r="4.5"/><circle cx="48" cy="70" r="4.5"/><circle cx="80" cy="66" r="4.5"/><circle cx="172" cy="102" r="4.5"/><circle cx="152" cy="70" r="4.5"/><circle cx="120" cy="66" r="4.5"/></g>
+        <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M94 80 l-3 6 M94 80 l5 4"/><path d="M108 78 l-5 4 M108 78 l3 6"/></g>
+        <rect x="16" y="132" width="24" height="6" rx="2" fill="currentColor"/><rect x="160" y="132" width="24" height="6" rx="2" fill="currentColor"/>
+        <path d="M100 18 v14 M93 25 h14" stroke="var(--ill-accent)" stroke-width="1.6" opacity=".6"/>
       </svg>
-      <figcaption class="plot-cap"><span>Fig. 1 — Trajectory</span><span>Dashed = intended</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ══ PATH ══════════════════════════════════════════════════════ -->
-<section class="block wrap" id="path">
-  <div class="block-head rv">
-    <p class="eyebrow">01 — Path</p>
-    <h2 class="h2">Structures, then policies</h2>
-    <p class="lede">I trained on composite airframes and moved to robot learning. The move looks like a jump; it was the same question asked twice — how do you build something that behaves the way you predicted once it leaves the workshop.</p>
-  </div>
-  <div class="tl rv">
-    <div class="tl-item">
-      <p class="tl-when">2019 — 2023</p>
-      <p class="tl-what">B.Tech, Aerospace Engineering</p>
-      <p class="tl-where">Hindustan Institute of Technology &amp; Science · CGPA 9.07 / 10. Competition aeromodelling throughout.</p>
-    </div>
-    <div class="tl-item">
-      <p class="tl-when">Dec 2022 — May 2023</p>
-      <p class="tl-what">Research project, DRDO CABS</p>
-      <p class="tl-where">Bangalore. Draping effects in the composite radome of the Airbus A320.</p>
-    </div>
-    <div class="tl-item">
-      <p class="tl-when">May 2023 — Nov 2023</p>
-      <p class="tl-what">CAE Engineer — Vehicle Engineering</p>
-      <p class="tl-where">TVS Motors, R&amp;D. Structural and chassis analysis in Ansys and HyperMesh.</p>
-    </div>
-    <div class="tl-item">
-      <p class="tl-when">Dec 2023 — Mar 2025</p>
-      <p class="tl-what">Entrepreneur in Residence — Physical AI</p>
-      <p class="tl-where">MadeIt Innovation Foundation, a government-funded incubator at IIITDM Kancheepuram. GPU-accelerated motion planning, plus product and market work with early-stage startups.</p>
-    </div>
-    <div class="tl-item is-now">
-      <p class="tl-when">Mar 2025 — present</p>
-      <p class="tl-what">Project Associate — Robotics &amp; Physical AI</p>
-      <p class="tl-where">IITM Pravartak Technologies Foundation. Bimanual manipulation for autonomous lab task execution.</p>
-    </div>
-    <div class="tl-item is-next">
-      <p class="tl-when">Next</p>
-      <p class="tl-what">Graduate research</p>
-      <p class="tl-where">Seeking an MS/PhD position in robot learning, sim-to-real transfer, and the verification of learned control.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══ WORK ══════════════════════════════════════════════════════ -->
-<section class="block wrap" id="work">
-  <div class="block-head rv">
-    <p class="eyebrow">02 — Selected work</p>
-    <h2 class="h2">Three tracks, one habit</h2>
-    <p class="lede">Robots, airframes, and one product that pays for itself. Different materials, same discipline: get it out of simulation and into something that actually works. Filter by track, or open any card for the full case study.</p>
-    <div class="legend" role="group" aria-label="Filter projects by track">
-      <button class="chip" data-filter="all" aria-pressed="true">All work</button>
-      <button class="chip" data-filter="air" data-track="air" aria-pressed="false"><i class="swatch"></i>Aerospace</button>
-      <button class="chip" data-filter="ai" data-track="ai" aria-pressed="false"><i class="swatch"></i>Physical AI</button>
-      <button class="chip" data-filter="venture" data-track="venture" aria-pressed="false"><i class="swatch"></i>Ventures</button>
-    </div>
-  </div>
-  <div class="cards" id="cards"></div>
-</section>
-
-<!-- ══ RECORD ════════════════════════════════════════════════════ -->
-<section class="block wrap" id="record">
-  <div class="block-head rv">
-    <p class="eyebrow">03 — Record</p>
-    <h2 class="h2">Competitions, awards, and things I was picked for</h2>
-    <p class="lede">Placements are stated with the field size, because 2nd of 240 and 2nd of 6 are different facts. <strong style="color:var(--ink)">₹15.3L</strong> in grant funding received to date across three programs.</p>
-  </div>
-  <div id="record-list" class="rv"></div>
-</section>
-
-<!-- ══ RESEARCH ══════════════════════════════════════════════════ -->
-<section class="block wrap" id="research">
-  <div class="block-head rv">
-    <p class="eyebrow">04 — Research interests</p>
-    <h2 class="h2">Questions I want to spend years on</h2>
-    <p class="lede">No publications yet. These are the problems my day job keeps walking me into, and what I have already built toward each.</p>
-  </div>
-  <div class="two rv">
-    <div>
-      <div class="qbox">
-        <p class="q">Where does sim-to-real actually break, and can we know beforehand?</p>
-        <p class="a">I build digital twins in Isaac Sim specifically to cut the number of trials on real hardware. It works — but the gap that survives is rarely in the place I expected. I want to characterise which parts of a transfer are fragile before deployment rather than discovering it on the bench.</p>
-      </div>
-      <div class="qbox">
-        <p class="q">How far past its demonstrations can a VLA policy go?</p>
-        <p class="a">Fine-tuning π0 and π0.5 on teleoperated data holds up until the task shifts slightly. I keep returning to what language grounding is really buying, and the point at which it stops buying anything at all.</p>
-      </div>
-      <div class="qbox">
-        <p class="q">What does aerospace certification discipline owe robot learning?</p>
-        <p class="a">I trained on structures, where margin, failure-mode analysis and redundancy are not optional. Almost none of that practice has made its way around learned policies. I think it should, and I want to work on what it would even look like.</p>
-      </div>
     </div>
     <div>
-      <div class="tool-col">
-        <h4>Toward these questions</h4>
-        <ul>
-          <li>Radome draping study <span>DRDO CABS</span></li>
-          <li>Bimanual VLA pipeline <span>IITM Pravartak</span></li>
-          <li>Diffusion Policy on Push-T <span>Solo</span></li>
-          <li>Manuscript in preparation <span>[topic]</span></li>
-        </ul>
-        <h4>Profiles</h4>
-        <ul>
-          <li>Google Scholar <span>set up →</span></li>
-          <li>ORCID <span>0000-0000-0000-0000</span></li>
-          <li>GitHub <span>@handle</span></li>
-        </ul>
-      </div>
+      <h3>Bimanual robot for autonomous lab manipulation</h3>
+      <p class="meta"><span class="tag ai">Physical AI</span>IITM Pravartak · 2025 to present</p>
+      <p>An end-to-end pipeline that lets a two-armed robot run laboratory tasks without a human in the loop. A digital twin of the lab in Isaac Sim and Isaac Lab models robot-environment interaction before anything touches hardware; Meta Quest 3 teleoperation captures bimanual demonstrations, including egocentric streams; and those demonstrations fine-tune π0 and π0.5 VLA policies with a Qwen VLM backbone for language-grounded reasoning.</p>
+      <p>I own the simulation environment, the teleoperation data pipeline and the VLA fine-tuning. Simulating first cut the number of real-world trials needed before deployment.</p>
+      <ul class="facts"><li>Isaac Sim</li><li>Isaac Lab</li><li>π0 / π0.5</li><li>Qwen VLM</li><li>Meta Quest 3</li><li>ROS 2</li></ul>
     </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a T-shaped block with several candidate action paths">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <g fill="none" stroke="var(--ill-accent)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".75">
+          <path d="M28 128 C 50 92, 70 110, 92 84"/><path d="M24 104 C 48 70, 72 92, 92 84"/><path d="M40 136 C 70 120, 66 98, 92 84"/>
+        </g>
+        <path d="M30 116 C 52 86, 74 100, 92 84" fill="none" stroke="var(--ill-accent)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="92" cy="84" r="6" fill="var(--ill-accent)"/>
+        <g transform="rotate(-18 135 72)"><path d="M108 46 h56 v14 h-21 v40 h-14 v-40 h-21 z" fill="var(--ill-soft)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></g>
+        <g transform="rotate(4 150 80)" opacity=".55"><path d="M122 58 h56 v14 h-21 v40 h-14 v-40 h-21 z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/></g>
+        <g fill="currentColor" opacity=".35"><circle cx="40" cy="40" r="1.6"/><circle cx="52" cy="30" r="1.6"/><circle cx="64" cy="44" r="1.6"/><circle cx="46" cy="56" r="1.6"/><circle cx="70" cy="26" r="1.6"/><circle cx="30" cy="62" r="1.6"/></g>
+      </svg>
+    </div>
+    <div>
+      <h3>Diffusion Policy for multi-modal manipulation</h3>
+      <p class="meta"><span class="tag ai">Physical AI</span>Solo · 2025</p>
+      <p>An imitation-learning pipeline on the Push-T benchmark. Averaging over demonstrations picks the mean action, which is often not a valid action at all, so the policy uses a Diffusion Policy with a ViT encoder to model the full distribution over action sequences. Evaluated on Push-T, including recovery when the object is disturbed mid-task.</p>
+      <ul class="facts"><li>Diffusion Policy</li><li>Vision Transformers</li><li>PyTorch</li><li>Push-T</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a robot arm planning around an obstacle">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <rect x="92" y="62" width="34" height="44" rx="3" fill="var(--ill-soft)" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
+        <g fill="none" stroke="var(--ill-accent)" stroke-width="1.3" opacity=".45">
+          <path d="M70 44 C 110 20, 150 30, 166 96"/><path d="M70 44 C 120 34, 170 50, 166 96"/><path d="M70 44 C 96 46, 140 120, 166 96"/><path d="M70 44 C 80 112, 140 126, 166 96"/>
+        </g>
+        <path d="M70 44 C 110 8, 160 30, 166 96" fill="none" stroke="var(--ill-accent)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="166" cy="96" r="5" fill="none" stroke="var(--ill-accent)" stroke-width="2"/><circle cx="166" cy="96" r="1.8" fill="var(--ill-accent)"/>
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 132 V98 L52 66 L70 44"/></g>
+        <g fill="var(--card)" stroke="currentColor" stroke-width="2.2"><circle cx="34" cy="98" r="4.5"/><circle cx="52" cy="66" r="4.5"/><circle cx="70" cy="44" r="4"/></g>
+        <rect x="22" y="132" width="24" height="6" rx="2" fill="currentColor"/>
+      </svg>
+    </div>
+    <div>
+      <h3>GPU-accelerated motion planning with cuRobo</h3>
+      <p class="meta"><span class="tag ai">Physical AI</span>MadeIt Innovation Foundation · 2024</p>
+      <p>Classical planners were too slow to replan inside the control loop, so the arm could not react to a scene that changed after planning began. I implemented GPU-accelerated inverse kinematics with cuRobo for collision-free trajectories fast enough to run online, then integrated it into existing robot systems and validated it across manipulation and reach scenarios.</p>
+      <ul class="facts"><li>cuRobo</li><li>Inverse kinematics</li><li>ROS 2</li><li>CUDA</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a forklift whose camera detects a pedestrian">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <path d="M78 74 L176 50 L176 118 Z" fill="var(--ill-accent)" opacity=".12"/>
+        <path d="M78 74 L176 50 M78 74 L176 118" stroke="var(--ill-accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 116 V84 H40 L50 60 H70 V116 Z"/><path d="M76 40 V118 M76 118 H100"/><path d="M42 84 L54 64"/>
+        </g>
+        <g fill="var(--card)" stroke="currentColor" stroke-width="2.4"><circle cx="34" cy="118" r="9"/><circle cx="62" cy="118" r="9"/></g>
+        <rect x="72" y="70" width="9" height="7" rx="1.5" fill="var(--ill-accent)"/>
+        <g stroke="var(--ill-accent)" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="150" cy="74" r="5"/><path d="M150 79 v18 M150 97 l-6 14 M150 97 l6 14 M142 86 h16"/></g>
+        <rect x="136" y="62" width="28" height="54" rx="3" fill="none" stroke="var(--ill-accent)" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div>
+      <h3>Vision-based emergency braking for diesel forklifts</h3>
+      <p class="meta"><span class="tag ai">Physical AI</span>Team lead · 2026</p>
+      <p>Diesel forklifts work around pedestrians with limited visibility and no way to stop if the operator misses someone in the path. I led a team building a vision pipeline that detects people and obstacles ahead of the forklift and drives a linear-actuator emergency brake when collision risk crosses a threshold, as a retrofit for existing fleets.</p>
+      <ul class="facts"><li class="win">Winner, TATA Innoverse Challenge 2026</li><li>Computer vision</li><li>Embedded control</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a near-infrared sensor and a perfusion signal">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <rect x="20" y="96" width="160" height="30" rx="6" fill="var(--ill-soft)"/>
+        <rect x="62" y="64" width="76" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <circle cx="80" cy="75" r="4" fill="var(--ill-accent)"/><circle cx="120" cy="75" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M80 86 C 84 112, 116 112, 120 86" fill="none" stroke="var(--ill-accent)" stroke-width="1.8" stroke-dasharray="3 3"/>
+        <path d="M20 40 h26 l6 -14 l8 28 l7 -20 l5 6 h26 l6 -14 l8 28 l7 -20 l5 6 h26 l6 -14 l8 28 l6 -12" fill="none" stroke="var(--ill-accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h3>NIRS device for diabetic foot ulcer staging</h3>
+      <p class="meta"><span class="tag ai">Med-tech</span>Solo · 2024 to 2025</p>
+      <p>Ulcers are staged mostly by eye, which misses reduced blood flow under the skin, often the earliest useful signal. I built a near-infrared spectroscopy device that reads perfusion at the wound site, plus a pipeline that maps those readings onto ulcer stage: hardware design, signal acquisition and classification, end to end. Working prototype, bench-tested.</p>
+      <ul class="facts"><li class="win">₹2.5L IVP-A grant, Govt. of Tamil Nadu</li><li>NIRS hardware</li><li>Signal processing</li><li>Python</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <picture><source srcset="assets/img/aerothon-uav.webp" type="image/webp"><img src="assets/img/aerothon-uav.jpg" alt="CAD render of the Team AURA quadcopter" loading="lazy" width="640" height="480"></picture>
+      <picture class="alt"><source srcset="assets/img/aerothon-cfd.webp" type="image/webp"><img src="assets/img/aerothon-cfd.jpg" alt="CFD velocity streamlines over the quadcopter dome" loading="lazy" width="640" height="480"></picture>
+    </div>
+    <div>
+      <h3>Autonomous payload-delivery UAV, SAE India Aerothon</h3>
+      <p class="meta"><span class="tag air">Aerospace</span>Team AURA, Hindustan Institute of Technology &amp; Science · 2022</p>
+      <p>A 1.9 kg autonomous quadcopter that flies a fixed mission and drops a 200 g payload on a target. Every structural part was validated in Ansys (static, vibration and CFD over the dome) before the build. I worked on propulsion sizing, the structural and CFD validation, and the control link: a Raspberry Pi and Pixhawk paired through a cloud relay, so the ground station ran from a web page, with return-to-home on lost connection.</p>
+      <p>In five test flights at 20 m, drops landed 0.09 to 0.21 m from target, with 7.8 min endurance and 36° maximum tilt against a 40° limit.</p>
+      <ul class="facts"><li class="win">Top 8, national</li><li>Fusion 360</li><li>Ansys</li><li>Pixhawk</li><li>Raspberry Pi</li></ul>
+      <div class="plinks"><a href="TEAM%20AURA%20SAE%20REPORT1%20-%20Google%20Docs.pdf">Technical report (PDF, 16 MB)</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of woven composite draped over a curved radome">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <defs><clipPath id="dome"><path d="M30 126 C 30 40, 170 40, 170 126 Z"/></clipPath></defs>
+        <path d="M30 126 C 30 40, 170 40, 170 126 Z" fill="var(--ill-soft)"/>
+        <g clip-path="url(#dome)" fill="none" stroke="var(--ill-accent)" stroke-width="1.1" opacity=".8">
+          <path d="M40 140 C 60 60, 80 50, 100 48"/><path d="M60 140 C 72 70, 88 56, 106 50"/><path d="M80 140 C 86 80, 98 62, 114 54"/><path d="M100 140 C 102 90, 110 70, 124 60"/><path d="M120 140 C 120 98, 124 80, 136 68"/><path d="M140 140 C 140 108, 140 92, 148 80"/>
+          <path d="M20 120 C 70 112, 130 112, 180 120"/><path d="M24 104 C 70 92, 130 92, 176 104"/><path d="M34 88 C 74 74, 126 74, 166 88"/><path d="M50 72 C 82 58, 118 58, 150 72"/>
+        </g>
+        <path d="M30 126 C 30 40, 170 40, 170 126" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M18 126 H182" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h3>Draping effects in composite radome structures</h3>
+      <p class="meta"><span class="tag air">Aerospace</span>Research project, DRDO CABS, Bangalore · Dec 2022 to May 2023</p>
+      <p>Draping woven composite over a doubly curved shell pulls fibres away from the design layup, which is where manufacturing defects start. I modelled the Airbus A320 radome in Ansys ACP to capture draping-induced fibre deviation, then compared E-glass against Astroquartz in HyperMesh OptiStruct on strength-to-weight under matched layup constraints.</p>
+      <ul class="facts"><li>Ansys ACP</li><li>HyperMesh</li><li>OptiStruct</li><li>Composite layup</li></ul>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="thumb">
+      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a model aircraft seen from above">
+        <rect width="200" height="150" fill="var(--card)"/>
+        <g fill="none" stroke="var(--ill-accent)" stroke-width="1" opacity=".35"><path d="M10 120 C 60 112, 140 112, 190 120"/><path d="M10 132 C 60 124, 140 124, 190 132"/></g>
+        <g fill="var(--ill-soft)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M100 22 C 106 22, 108 32, 108 44 L108 104 C 108 112, 104 118, 100 120 C 96 118, 92 112, 92 104 L92 44 C 92 32, 94 22, 100 22 Z"/>
+          <path d="M92 56 L22 66 L22 76 L92 72 Z"/><path d="M108 56 L178 66 L178 76 L108 72 Z"/>
+          <path d="M94 104 L70 110 L70 116 L96 114 Z"/><path d="M106 104 L130 110 L130 116 L104 114 Z"/>
+        </g>
+        <path d="M100 14 v6 M92 18 h16" stroke="var(--ill-accent)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h3>Competition aeromodelling: design, build, fly</h3>
+      <p class="meta"><span class="tag air">Aerospace</span>2019 to 2023</p>
+      <p>Four years of designing, building and flying competition aircraft. Each event sets a payload, a runway length and a rule set; the constraint changes every year, but the loop of design, build, crash and fix does not.</p>
+      <ul class="facts"><li class="win">Winner, South Zone National Aeromodelling (Boeing India, IIT Madras)</li><li class="win">1st, National Aeromodelling, PSG</li><li>XFLR5</li><li>SolidWorks</li></ul>
+    </div>
+  </article>
+</section>
+
+<!-- ═════════════ VENTURES ═════════════ -->
+<section id="ventures" aria-labelledby="h-ventures">
+  <h2 id="h-ventures">Ventures</h2>
+  <ul class="plain rows">
+    <li><span class="when">2025 to present</span><span><b><a href="https://www.botneu.in/" rel="noopener">Botneu</a></b>, founder · WhatsApp automation for Indian businesses
+      <span class="d">WhatsApp Business API CRM, chatbot, order management and marketing automation, built largely with AI coding agents alongside a full-time job. ₹50K monthly revenue without outside funding. It was the first idea I tried that started from a customer's problem rather than a technology.</span></span></li>
+    <li><span class="when">Late 2023</span><span><b><a href="https://www.aeroworm.in/" rel="noopener">Aeroworm</a></b> · drone services for agriculture
+      <span class="d">Agricultural drone surveying across Tamil Nadu. Crossed ₹1 lakh in revenue in two months, then wound down: the service wasn't differentiated and rented imported hardware wasn't reliable enough.</span></span></li>
+  </ul>
+</section>
+
+<!-- ═════════════ EXPERIENCE ═════════════ -->
+<section id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp">Experience &amp; education</h2>
+  <ul class="plain rows">
+    <li><span class="when">Mar 2025 to now</span><span><b>Project Associate, Robotics &amp; Physical AI</b> · IITM Pravartak Technologies Foundation<span class="d">Bimanual manipulation for autonomous lab task execution.</span></span></li>
+    <li><span class="when">Dec 2023 to Mar 2025</span><span><b>Entrepreneur in Residence, Physical AI</b> · MadeIt Innovation Foundation, IIITDM Kancheepuram<span class="d">GPU-accelerated motion planning, perception and control integration, and product work with early-stage startups.</span></span></li>
+    <li><span class="when">May 2023 to Nov 2023</span><span><b>CAE Engineer, Vehicle Engineering</b> · TVS Motors R&amp;D<span class="d">Structural and chassis analysis for two-wheeler platforms in Ansys and HyperMesh.</span></span></li>
+    <li><span class="when">Dec 2022 to May 2023</span><span><b>Research project</b> · DRDO CABS, Bangalore<span class="d">Draping effects in the composite radome of the Airbus A320.</span></span></li>
+    <li><span class="when">2019 to 2023</span><span><b>B.Tech, Aerospace Engineering</b> · Hindustan Institute of Technology &amp; Science<span class="d">CGPA 9.07 / 10.</span></span></li>
+  </ul>
+</section>
+
+<!-- ═════════════ HONORS ═════════════ -->
+<section id="honors" aria-labelledby="h-honors">
+  <h2 id="h-honors">Honors &amp; funding</h2>
+  <p class="total"><b>₹15.3 lakh</b> in grant funding received to date, across three programs.</p>
+
+  <h3 class="g">Competitions</h3>
+  <ul class="plain rows honors">
+    <li><span class="when">2026</span><span><b>TATA Innoverse Challenge</b><span class="d">Vision-based emergency braking for diesel forklifts (team lead).</span></span><span class="badge">Winner</span></li>
+    <li><span class="when">2023</span><span><b>Shark Tank, IIT Hyderabad</b><span class="d">Lightweight composite luggage concept, drawing on the radome work. Also presented at IISc Bangalore.</span></span><span class="badge">Winner</span></li>
+    <li><span class="when">2022</span><span><b>SAE India Aerothon</b><span class="d">Team AURA (#48), autonomous payload-delivery quadcopter.</span></span><span class="badge">Top 8</span></li>
+    <li><span class="when">2021</span><span><b>National Aeromodelling Competition, PSG Tech</b></span><span class="badge">1st</span></li>
+    <li><span class="when">2020</span><span><b>South Zone National Aeromodelling Competition</b><span class="d">Run by Boeing India at IIT Madras.</span></span><span class="badge">Winner</span></li>
+  </ul>
+
+  <h3 class="g">Grants</h3>
+  <ul class="plain rows honors">
+    <li><span class="when">2025</span><span><b>Research grant, IITM Pravartak Technologies Foundation</b><span class="d">Follow-on funding to scale the bimanual manipulation project.</span></span><span class="badge">₹5L</span></li>
+    <li><span class="when">2025</span><span><b>Project grant, IITM Pravartak Technologies Foundation</b><span class="d">Early-phase funding for the bimanual manipulation project.</span></span><span class="badge">₹4.2L</span></li>
+    <li><span class="when">2024</span><span><b>IVP-A, Tamil Nadu Government Innovation Program</b><span class="d">NIRS-based device for diabetic foot ulcer staging.</span></span><span class="badge">₹2.5L</span></li>
+    <li><span class="when">2023 to 2025</span><span><b>Entrepreneur in Residence funding, MadeIt Innovation Foundation</b></span><span class="badge">₹3.6L</span></li>
+  </ul>
+
+  <h3 class="g">Programs &amp; certifications</h3>
+  <ul class="plain rows">
+    <li><span class="when">Jun 2025</span><span><b>AI and Entrepreneurship Program, IIT Madras</b> · shortlisted</span></li>
+    <li><span class="when">2022</span><span><b>Campus Ambassador, IIT Madras</b></span></li>
+    <li><span class="when">2022</span><span><b>Campuspreneur Workshop, AIC IIT Delhi</b></span></li>
+    <li><span class="when">Courses</span><span>Mechanical Behavior of Materials (edX) · Aerospace Materials (Coursera)</span></li>
+  </ul>
+</section>
+
+<!-- ═════════════ SKILLS ═════════════ -->
+<section id="skills" aria-labelledby="h-skills">
+  <h2 id="h-skills">Toolkit</h2>
+  <div class="skills">
+    <div><h3>Simulation &amp; robot learning</h3><p>NVIDIA Isaac Sim, Isaac Lab, Diffusion Policy, VLA fine-tuning (π0, π0.5), Vision Transformers, Qwen VLM</p></div>
+    <div><h3>Planning &amp; control</h3><p>ROS 2, cuRobo, inverse kinematics, bimanual control, Quest 3 teleoperation, Python, ROS 2 C++</p></div>
+    <div><h3>Structures</h3><p>Ansys ACP, HyperMesh / OptiStruct, FEA, CFD, composite layup</p></div>
   </div>
 </section>
 
-<!-- ══ TOOLKIT ═══════════════════════════════════════════════════ -->
-<section class="block wrap" id="toolkit">
-  <div class="block-head rv">
-    <p class="eyebrow">05 — Toolkit</p>
-    <h2 class="h2">What I actually use</h2>
-  </div>
-  <div class="tools-grid rv">
-    <div class="tool-col">
-      <h4>Simulation &amp; robot learning</h4>
-      <ul>
-        <li>NVIDIA Isaac Sim <span>Daily</span></li>
-        <li>NVIDIA Isaac Lab <span>Daily</span></li>
-        <li>Diffusion Policy <span>Working</span></li>
-        <li>VLA fine-tuning (π0, π0.5) <span>Working</span></li>
-        <li>Vision Transformers <span>Working</span></li>
-        <li>Qwen VLM <span>Working</span></li>
-      </ul>
-    </div>
-    <div class="tool-col">
-      <h4>Motion planning &amp; control</h4>
-      <ul>
-        <li>ROS 2 <span>Daily</span></li>
-        <li>cuRobo <span>Working</span></li>
-        <li>Inverse kinematics <span>Working</span></li>
-        <li>Bimanual control <span>Working</span></li>
-        <li>Teleoperation, Quest 3 <span>Hands-on</span></li>
-        <li>Python · ROS 2 C++ <span>Daily</span></li>
-      </ul>
-    </div>
-    <div class="tool-col">
-      <h4>Structures &amp; product</h4>
-      <ul>
-        <li>Ansys ACP <span>Working</span></li>
-        <li>HyperMesh / OptiStruct <span>Working</span></li>
-        <li>Composite layup <span>Hands-on</span></li>
-        <li>WhatsApp Business API <span>Shipping</span></li>
-        <li>Market research &amp; ICP <span>Working</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ══ CONTACT ═══════════════════════════════════════════════════ -->
-<section class="block wrap" id="contact">
-  <div class="block-head rv">
-    <p class="eyebrow">06 — Contact</p>
-    <h2 class="h2">Open to graduate research positions and hard robotics problems</h2>
-    <p class="lede">If you run a lab working on manipulation, sim-to-real or verification of learned control, I would like to hear from you. Same if you are building something that has to leave the workshop. I reply to everything.</p>
-  </div>
-  <div class="contact-links rv">
-    <a class="clink" href="mailto:psrohith0601@gmail.com"><b>Email</b><span>psrohith0601@gmail.com</span></a>
-    <a class="clink" href="https://www.linkedin.com/in/rohithperumalsamy1306/"><b>LinkedIn</b><span></span></a>
-    <a class="clink" href="https://github.com/handle"><b>GitHub</b><span>@handle</span></a>
-    <a class="clink" href="Rohith_P_Resume (1).pdf" download><b>CV</b><span>PDF</span></a>
-  </div>
-</section>
-
-</main>
-
-<footer class="wrap">
-  <p>Rohith P · Built and maintained by hand · Last updated <span id="updated">2026</span></p>
+<footer>
+  Rohith P · Chennai, India · Updated December 2026<br>
+  Layout inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's</a> academic homepage.
 </footer>
 
-<!-- case study drawer -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
-  <div class="drawer-in" id="drawerIn"></div>
-</aside>
+</div>
 
 <script>
-/* ═══════════════════════════════════════════════════════════════════
-   YOUR PROJECTS — this is the only part you need to edit regularly.
-   Copy one block, paste it, change the values. That's a new project.
-
-   track:  'air' (aerospace) | 'ai' (physical AI) | 'venture'
-   media:  { kind:'image',   src:'assets/images/thing.webp' }
-           { kind:'youtube', id:'dQw4w9WgXcQ', poster:'assets/images/thumb.webp' }
-           { kind:'video',   src:'assets/video/clip.mp4', poster:'...' }
-   Leave media out entirely and you get a clean placeholder.
-   ═══════════════════════════════════════════════════════════════ */
-const PROJECTS = [
-  {
-    id: 'bimanual',
-    track: 'ai',
-    year: '2025 — present',
-    title: 'Bimanual robot for autonomous lab manipulation',
-    role: 'Project Associate, IITM Pravartak Technologies Foundation',
-    summary: 'An end-to-end pipeline — digital twin, teleoperated demonstrations, fine-tuned VLA policies — letting a two-armed robot run laboratory tasks without a human in the loop.',
-    metrics: [ {value:'[N]', label:'demos collected'}, {value:'[N]%', label:'task success'} ],
-    tools: ['NVIDIA Isaac Sim','NVIDIA Isaac Lab','ROS 2','π0 / π0.5','Qwen VLM','Meta Quest 3'],
-    media: { kind:'image', src:'' },
-    problem: 'Laboratory manipulation is repetitive, precise, and still done by hand. Automating it means solving perception, two-arm coordination and language grounding at once — and every failed attempt on real hardware burns time, consumables and calibration.',
-    approach: 'I built a digital twin of the lab environment in Isaac Sim and ran high-fidelity simulation in Isaac Lab, so robot-environment interaction could be modelled before anything touched real hardware. Then a teleoperation pipeline using a Meta Quest 3 for VR-driven control, capturing bimanual demonstrations including egocentric first-person streams. Those demonstrations fine-tuned Vision-Language-Action policies — π0 and π0.5 — with a Qwen VLM backbone added for language-grounded reasoning about the task.',
-    contribution: 'I own the simulation environment, the teleoperation data collection pipeline, and the VLA fine-tuning.',
-    results: 'Simulating first cut the number of real-world trial iterations needed before deployment. [Add your measured success rates and how many demonstrations it took to reach them — this is the number a lab will look for.]',
-    learned: '[The thing that surprised you. Which part of the sim-to-real gap you underestimated, or what mattered more in the demonstration data than you expected.]',
-    gallery: []
-  },
-  {
-    id: 'diffusion',
-    track: 'ai',
-    year: '2025',
-    title: 'Diffusion Policy for multi-modal manipulation',
-    role: 'Solo',
-    summary: 'An imitation-learning pipeline on the Push-T benchmark that handles multi-modal action distributions and recovers when the object is disturbed mid-task.',
-    metrics: [ {value:'[N]%', label:'success rate'}, {value:'Push-T', label:'benchmark'} ],
-    tools: ['Diffusion Policy','Vision Transformers','PyTorch','Python'],
-    media: { kind:'youtube', id:'', poster:'' },
-    problem: 'Most imitation learning collapses when a task has several valid ways to be done. Averaging across demonstrations produces a policy that picks the mean action, which is often not a valid action at all.',
-    approach: 'Built the pipeline around a Diffusion Policy with a ViT visual encoder, so the policy models the full distribution over action sequences rather than regressing to a single one. Evaluated on Push-T, including recovery after external perturbation.',
-    contribution: 'Solo — implementation, training and evaluation.',
-    results: '[Your success rate, and the perturbation recovery result. Note where it still fails.]',
-    learned: '[What you would change about the training setup next time.]',
-    gallery: []
-  },
-  {
-    id: 'curobo',
-    track: 'ai',
-    year: '2024',
-    title: 'GPU-accelerated motion planning with cuRobo',
-    role: 'Entrepreneur in Residence, MadeIt Innovation Foundation',
-    summary: 'Real-time, collision-free trajectory generation for robotic arms, integrated into robot systems that shipped.',
-    metrics: [ {value:'[N] ms', label:'plan time'}, {value:'Real-time', label:'IK solve'} ],
-    tools: ['cuRobo','Inverse kinematics','ROS 2','Python','CUDA'],
-    media: { kind:'image', src:'' },
-    problem: 'Classical motion planners were too slow to replan inside the control loop, which meant the arm could not react to a scene that changed after planning began.',
-    approach: 'Implemented GPU-accelerated inverse kinematics with cuRobo for collision-free trajectory generation fast enough to run online, then integrated it into existing robot systems rather than building a demo around it.',
-    contribution: 'Motion planning was mine end to end. I also worked across perception integration and control as part of delivering the full system.',
-    results: 'Validated across a range of manipulation and reach scenarios. [Add plan times and any failure cases you found.]',
-    learned: '[What integration taught you that the standalone benchmark did not.]',
-    gallery: []
-  },
-  {
-    id: 'forklift-brake',
-    track: 'ai',
-    year: '2026',
-    title: 'Vision-based emergency braking for diesel forklifts',
-    role: 'Team lead',
-    summary: 'A computer-vision system triggering a linear-actuator emergency brake on diesel forklifts, built for the TATA Innoverse Challenge — won.',
-    metrics: [ {value:'Winner', label:'TATA Innoverse 2026'}, {value:'[N] ms', label:'detection to brake'} ],
-    tools: ['Computer vision','Linear actuator','Embedded control','[detection model]'],
-    media: { kind:'image', src:'' },
-    problem: 'Diesel forklifts operate around pedestrians in warehouses and yards with limited visibility and no automatic way to stop if the operator misses a person or obstacle in the path. Industrial forklift accidents are a real and recurring safety problem, and most fleets have no retrofit path to autonomous braking.',
-    approach: 'Led a team building a vision-based detection pipeline that identifies people and obstacles in the forklift path and triggers a linear-actuator-driven emergency brake when a collision risk crosses a threshold. [Add detail on the detection model/camera setup, and how the actuator integrates with the existing brake system.]',
-    contribution: 'Led the team — set the technical direction and [add your specific hands-on contribution: vision pipeline, actuator integration, systems integration, etc.]',
-    results: 'Won the TATA Innoverse Challenge, 2026. [Add detection accuracy, response time, and any testing against a real or simulated forklift.]',
-    learned: '[What building for an industrial safety context taught you that a research demo would not have — reliability requirements, false-positive tolerance, retrofit constraints.]',
-    gallery: []
-  },
-  {
-    id: 'aeroworm',
-    track: 'venture',
-    year: 'Late 2023',
-    title: 'Aeroworm — drone services for agriculture',
-    role: 'Co-founder [confirm if solo or co-founded]',
-    url: 'https://www.aeroworm.in/',
-    summary: 'Rented and operated drones to provide agricultural surveying across Tamil Nadu, crossing ₹1 lakh in revenue within two months before winding down.',
-    metrics: [ {value:'₹1L+', label:'revenue, 2 months'}, {value:'Wound down', label:'status'} ],
-    tools: ['Drone operations','Agricultural surveying','[drone hardware used]'],
-    media: { kind:'image', src:'' },
-    problem: 'Farms across Tamil Nadu had no easy, affordable way to get aerial crop and field surveys. Renting a drone and offering surveying as a service was a fast way to test whether that demand was real.',
-    approach: 'Rented a drone and began offering agricultural surveying as a service directly to farms. [Add how clients were found and what the surveying deliverable actually was.]',
-    contribution: '[Your specific role — operations, piloting, sales, or all three.]',
-    results: 'Crossed ₹1 lakh in revenue within the first two months. [Add client count if you have it.]',
-    learned: 'The service itself was not differentiated — anyone with a drone could offer the same thing — and the imported hardware we rented was not reliable enough for consistent operation. That combination is what led to winding it down rather than scaling it, and pointed toward building better hardware instead of just operating someone else\'s.',
-    gallery: []
-  },
-  {
-    id: 'botneu',
-    track: 'venture',
-    year: 'Early 2025 — present',
-    title: 'Botneu — WhatsApp automation for Indian businesses',
-    role: 'Founder, solo (after a longer search — see below)',
-    url: 'https://www.botneu.in/',
-    summary: 'A micro-SaaS built largely with AI coding agents: WhatsApp Business API CRM, chatbot, order management and marketing automation. Now at ₹50K monthly revenue.',
-    metrics: [ {value:'₹50K', label:'monthly revenue'}, {value:'5', label:'first paying clients'} ],
-    tools: ['WhatsApp Business API','AI coding agents','[your stack]'],
-    media: { kind:'image', src:'' },
-    problem: 'Small Indian businesses run on WhatsApp but manage it from a personal inbox. Orders get lost in the scroll, follow-ups never happen, and there is no record of who asked for what.',
-    approach: 'This was not the first idea after Aeroworm. I tried building a custom flight controller, then interviewed doctors, dealerships and D2C brands looking for a problem worth solving — a digital notes pad, an after-hours voice agent, a support chatbot. Each one taught me something about starting from a technology instead of a problem. WhatsApp automation was the first idea validated by actual paying demand: I onboarded five clients on broadcast messaging first, then built order management after one of them asked for it directly. Everything after that — the agent desk, the chatbot — was built with AI coding agents to ship fast enough to run this alongside a full-time job.',
-    contribution: 'Everything. Product, build, sales, support.',
-    results: '₹50K in monthly revenue, reached without outside funding, while working full time. [Add current customer count and retention if you track them.]',
-    learned: 'Every idea that failed before this one failed for the same reason: I started from a technology I liked and went looking for a problem to attach it to. Botneu is the one that started the other way round — a client told me what to build next before I built it.',
-    gallery: []
-  },
-  {
-    id: 'nirs-dfu',
-    track: 'ai',
-    year: '2024 — 2025',
-    title: 'NIRS device for diabetic foot ulcer staging',
-    role: 'Solo developer',
-    summary: 'A near-infrared spectroscopy device that reads blood flow at the wound site to classify diabetic foot ulcer stages — funded by a ₹2.5L Tamil Nadu government innovation grant (IVP-A).',
-    metrics: [ {value:'₹2.5L', label:'IVP-A grant'}, {value:'[N]', label:'stages classified'} ],
-    tools: ['NIRS hardware','Embedded signal processing','[classification method]','Python','[CAD tool]'],
-    media: { kind:'image', src:'' },
-    problem: 'Diabetic foot ulcers are staged mostly by visual inspection, which misses what is happening under the skin — reduced blood flow is often the earliest and most clinically useful signal, and by the time an ulcer looks bad enough to reclassify by eye, amputation risk has already climbed. A cheap, non-invasive way to read perfusion at the wound site directly could catch that shift earlier.',
-    approach: 'Built a near-infrared spectroscopy device to measure blood flow characteristics at the ulcer site, then developed a classification pipeline to map those NIRS readings onto ulcer stage. [Add a sentence on the hardware — how many wavelengths/sensors, how you built the probe — and one on how the classifier works, e.g. what features from the NIRS signal it uses and what model or method sorts them into stages.]',
-    contribution: 'Solo, end to end — hardware design, signal acquisition, and the classification pipeline.',
-    results: "Selected for a ₹2.5 lakh grant under the Tamil Nadu government's IVP-A innovation program. Working prototype, bench-tested. [Add your classification accuracy and how many stages the device distinguishes, plus what you tested it against — reference data, phantom tissue, or a small patient set.]",
-    learned: '[What surprised you moving from an aerospace/robotics background into a medtech device — a hardware constraint, a regulatory consideration, or something about biological signals that behaved less cleanly than you expected.]',
-    gallery: []
-  },
-  {
-    id: 'tvs-chassis',
-    track: 'air',
-    year: 'May 2023 — Nov 2023',
-    title: 'Chassis structural analysis — TVS Motors R&D',
-    role: 'CAE Engineer, Vehicle Engineering (full-time)',
-    summary: 'Structural and chassis CAE analysis for two-wheeler platforms, using Ansys and HyperMesh in a production R&D environment.',
-    metrics: [ {value:'[N]', label:'components analysed'}, {value:'Ansys', label:'+ HyperMesh'} ],
-    tools: ['Ansys','HyperMesh','FEA','Structural analysis'],
-    media: { kind:'image', src:'' },
-    problem: '[What class of structural problem you were solving — e.g. validating chassis components against load cases before physical prototyping, or reducing weight without giving up strength margins.]',
-    approach: '[How the work actually ran — built FE models in HyperMesh, ran solves and reviewed results in Ansys, iterated with the design team against target load cases.]',
-    contribution: '[Which components or load cases were yours specifically, and where you sat in the review process.]',
-    results: '[Any concrete outcome — components cleared for the next design stage, a weight reduction achieved, a failure mode caught before physical test.]',
-    learned: 'Working structural analysis inside a production automotive R&D team, right after four years of academic and competition aerospace work, was the first place I saw how much analysis has to bend to manufacturing and cost constraints rather than pure performance.',
-    gallery: []
-  },
-  {
-    id: 'aerothon',
-    track: 'air',
-    year: '2022',
-    title: 'Autonomous payload-delivery UAV — SAE India Aerothon',
-    role: 'Team AURA, Team #48, Hindustan Institute of Technology & Science',
-    url: 'TEAM AURA SAE REPORT1 - Google Docs.pdf',
-    urlLabel: 'View full technical report (PDF) →',
-    summary: 'A 1.9 kg autonomous quadcopter built for SAE Aerothon 2022 — internet-based live transmission control, GPS-guided autonomous payload drop, and a full structural and CFD validation campaign. Finished top 8.',
-    metrics: [ {value:'70%', label:'drop accuracy, 7m'}, {value:'1.9kg', label:'total weight'} ],
-    tools: ['Fusion 360','Ansys','Pixhawk','Raspberry Pi','Python'],
-    media: { kind:'image', src:'' },
-    problem: 'The Aerothon brief called for a UAV that could fly a fixed mission profile — take off, cruise at 30m, descend to drop a 200g payload on a marked target, climb, and return — entirely autonomously, then be judged on design justification as much as the flight itself.',
-    approach: 'Sized the airframe from the mission spec: preliminary weight and thrust estimation led to a 2400KV brushless motor and 5-inch propeller pairing, chosen over 1700KV and 1900KV alternatives after comparing thrust, power draw and efficiency across all three. The quad frame, arms and payload bay were 3D printed in carbon fibre, ABS and polyamide respectively, each picked for the load case it actually carries — carbon fibre for the structural arms, ABS for the non-structural aerodynamic dome, polyamide for the flexible payload bay. Every structural component was validated in Ansys before the physical build: static structural analysis on the arm, upper deck and main frame, plus a separate frame vibration analysis, and a CFD flow analysis over the dome to check the aerodynamic shaping. For autonomy, I worked on the live transmission and control architecture — a Raspberry Pi and Pixhawk pairing linked through a cloud relay, so the ground station ran from a webpage rather than a dedicated ground control unit, with return-to-home built in for lost connection.',
-    contribution: 'Worked across the propulsion sizing, structural CFD validation in Ansys, and the autonomous control and live transmission system built on Raspberry Pi and Pixhawk.',
-    results: 'Bench and flight testing measured a maximum tilt angle of 36° against a 40° stability limit, 7.8 minutes of endurance, and payload drops accurate to within 0.09–0.21m of target across five test flights at 20m altitude — roughly 70% accuracy within a 7m target radius from drop heights of 10–30m. Finished top 8 in the national competition.',
-    learned: 'The live-transmission control system — routing commands through a cloud relay instead of a dedicated ground station — was the part of the design I was proudest of, and also the part most exposed to something outside our control: it depended entirely on internet access at the flight line, which a purely radio-linked system would not have.',
-    gallery: []
-  },
-  {
-    id: 'radome',
-    track: 'air',
-    year: 'Dec 2022 — May 2023',
-    title: 'Draping effects in composite radome structures',
-    role: 'Research project, DRDO CABS, Bangalore',
-    summary: 'Analysed the composite radome of the Airbus A320 to reduce manufacturing defects, comparing E-glass against Astroquartz on strength-to-weight.',
-    metrics: [ {value:'2', label:'materials compared'}, {value:'A320', label:'radome studied'} ],
-    tools: ['Ansys ACP','HyperMesh','OptiStruct','Composite layup'],
-    media: { kind:'image', src:'' },
-    problem: 'Draping woven composite over a doubly-curved radome shell distorts fibre orientation away from the design layup. That distortion is where manufacturing defects originate and where strength quietly disappears.',
-    approach: 'Modelled the A320 radome in Ansys ACP to capture draping-induced fibre angle deviation across the shell, then ran a structural comparison of E-glass against Astroquartz in HyperMesh OptiStruct under matched layup constraints to see which held its strength-to-weight ratio.',
-    contribution: '[Solo, or your specific part if it was a team.]',
-    results: '[The strength-to-weight comparison and which material won, with numbers. Also which regions of the shell showed the worst fibre deviation.]',
-    learned: '[What you would do differently — mesh strategy, material data, anything.]',
-    gallery: []
-  },
-  {
-    id: 'aeromodelling',
-    track: 'air',
-    year: '2019 — 2023',
-    title: 'Competition aeromodelling — design, build, fly',
-    role: '[Team lead / aerodynamics / pilot — pick what was true]',
-    summary: 'Four years of designing, building and flying competition aircraft, ending in a national win and a top-eight finish at SAE Aerothon.',
-    metrics: [ {value:'1st', label:'national, PSG'}, {value:'Top 8', label:'SAE Aerothon'} ],
-    tools: ['XFLR5','SolidWorks','Composite layup','RC systems','Flight test'],
-    media: { kind:'youtube', id:'', poster:'' },
-    problem: 'Each competition sets a payload, a runway length and a rule set, then gives you months to build something that beats it. The constraint changes every year; the loop of design, build, crash, fix does not.',
-    approach: '[How you approached the design — sizing from the payload requirement, airfoil selection, structural choices, what you built by hand.]',
-    contribution: '[Your role across the four years, and how it changed.]',
-    results: 'Winner at the South Zone National Aeromodelling Competition run by Boeing India at IIT Madras, first place at the National Aeromodelling Competition at PSG, and top eight at SAE India Aerothon.',
-    learned: '[The crash that taught you the most. This one is worth writing properly.]',
-    gallery: []
-  }
-];
-
-/* ═══ Nothing below here needs editing ══════════════════════════ */
-const TRACKS = {
-  air:     { label:'Aerospace',   color:'var(--air)' },
-  ai:      { label:'Physical AI', color:'var(--ai)' },
-  venture: { label:'Ventures',    color:'var(--venture)' }
-};
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ── cards ─────────────────────────────────────────────────────── */
-const cardsEl = document.getElementById('cards');
-
-function mediaThumb(p){
-  const m = p.media || {};
-  const src = m.kind === 'youtube'
-    ? (m.poster || (m.id ? `https://i.ytimg.com/vi/${m.id}/hqdefault.jpg` : ''))
-    : (m.poster || m.src || '');
-  const badge = (m.kind === 'youtube' || m.kind === 'video') ? '<span class="playbadge">▶ Video</span>' : '';
-  return src
-    ? `<img src="${esc(src)}" alt="" loading="lazy">${badge}`
-    : `<div class="ph">Add media</div>`;
-}
-
-function render(filter){
-  const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.track === filter);
-  if(!list.length){
-    cardsEl.innerHTML = '<div class="empty">Nothing filed under this track yet.</div>';
-    return;
-  }
-  cardsEl.innerHTML = list.map(p => {
-    const t = TRACKS[p.track] || {label:'Work', color:'var(--muted)'};
-    const metrics = (p.metrics || []).map(m =>
-      `<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('');
-    return `
-      <button class="card rv in" data-id="${esc(p.id)}" style="--seriescolor:${t.color}">
-        <div class="card-media">${mediaThumb(p)}</div>
-        <div class="card-body">
-          <p class="card-tag"><i class="swatch"></i>${esc(t.label)} · ${esc(p.year)}</p>
-          <h3>${esc(p.title)}</h3>
-          <p>${esc(p.summary)}</p>
-          ${metrics ? `<div class="metrics">${metrics}</div>` : ''}
-        </div>
-      </button>`;
-  }).join('');
-}
-render('all');
-
-/* ═══════════════════════════════════════════════════════════════════
-   YOUR RECORD — competitions, awards, talks, leadership.
-   Groups render in the order they first appear below, so keep entries
-   for the same group together. `rank` and `track` are both optional.
-   Newest first within each group.
-   ═══════════════════════════════════════════════════════════════ */
-const RECORD = [
-  { group:'Pitch competitions', year:'2023', track:'venture',
-    title:'Shark Tank, IIT Hyderabad',
-    detail:'Pitched a lightweight composite luggage concept, drawing on the DRDO radome work. Also presented at IISc Bangalore.',
-    rank:'Winner' },
-
-  { group:'Grants & funding', year:'2024', track:'ai',
-    title:'IVP-A, Tamil Nadu Government Innovation Program',
-    detail:'Awarded ₹2.5 lakh to build a NIRS-based device for diabetic foot ulcer staging.',
-    rank:'₹2.5L grant' },
-
-  { group:'Grants & funding', year:'2023 — 2025', track:'ai',
-    title:'Entrepreneur in Residence funding — MadeIt Innovation Foundation',
-    detail:'Program funding awarded as part of the EIR fellowship at MadeIt, a government-funded incubator at IIITDM Kancheepuram.',
-    rank:'₹3.6L grant' },
-
-  { group:'Grants & funding', year:'2025', track:'ai',
-    title:'Project grant — IITM Pravartak Technologies Foundation',
-    detail:'Early-phase funding for the bimanual robot manipulation project.',
-    rank:'₹4.2L grant' },
-
-  { group:'Grants & funding', year:'2025', track:'ai',
-    title:'Research grant — IITM Pravartak Technologies Foundation',
-    detail:'Follow-on funding after formally joining the Physical AI research team to scale the project.',
-    rank:'₹5L grant' },
-
-  { group:'Competitions', year:'2026', track:'ai',
-    title:'TATA Innoverse Challenge',
-    detail:'Led a team building a vision-based emergency braking system for diesel forklifts.',
-    rank:'Winner' },
-
-  { group:'Competitions', year:'2020', track:'air',
-    title:'South Zone National Aeromodelling Competition',
-    detail:'Run by Boeing India at IIT Madras. [One line on the aircraft and the task.]',
-    rank:'Winner' },
-
-  { group:'Competitions', year:'2021', track:'air',
-    title:'National Aeromodelling Competition, PSG Tech',
-    detail:'[One line on the brief, and the field size if you remember it.]',
-    rank:'1st, national' },
-
-  { group:'Competitions', year:'2022', track:'air',
-    title:'SAE India Aerothon',
-    detail:'Team AURA (#48). Autonomous payload-delivery quadcopter with cloud-based live transmission control. Full report linked in Work → Aerospace.',
-    rank:'Top 8' },
-
-  { group:'Competitions', year:'[20XX]', track:'air',
-    title:'[Other aeromodelling competitions]',
-    detail:'[Add the rest here — one line each. Delete this row if you are done.]',
-    rank:'[placement]' },
-
-  { group:'Programs & recognition', year:'June 2025', track:'venture',
-    title:'AI and Entrepreneurship Program, IIT Madras',
-    detail:'Shortlisted and attended. Taught by Lakshmi Shankar, former VP at Google and General Partner at Together Fund.',
-    rank:'Shortlisted' },
-
-  { group:'Programs & recognition', year:'2022',
-    title:'Campus Ambassador, IIT Madras',
-    detail:'[What the role involved and how many students you reached.]' },
-
-  { group:'Programs & recognition', year:'2022',
-    title:'Campuspreneur Workshop, AIC IIT Delhi',
-    detail:'[Selection basis, if it was competitive.]' },
-
-  { group:'Certifications', year:'—',
-    title:'Mechanical Behavior of Materials',
-    detail:'Stress transformations, beams, columns and cellular solids · edX' },
-
-  { group:'Certifications', year:'—',
-    title:'Aerospace Materials',
-    detail:'Coursera' }
-];
-
-(function renderRecord(){
-  const host = document.getElementById('record-list');
-  if(!host) return;
-  const order = [];
-  const groups = {};
-  RECORD.forEach(r => {
-    if(!groups[r.group]){ groups[r.group] = []; order.push(r.group); }
-    groups[r.group].push(r);
-  });
-  host.innerHTML = order.map(g => {
-    const rows = groups[g].map(r => {
-      const c = r.track && TRACKS[r.track] ? TRACKS[r.track].color : '';
-      const rank = r.rank
-        ? `<span class="rec-rank" ${c ? `style="--c:${c}"` : ''}>${esc(r.rank)}</span>`
-        : '<span></span>';
-      return `<div class="rec">
-        <div class="rec-year">${esc(r.year)}</div>
-        <div class="rec-main"><strong>${esc(r.title)}</strong><span>${esc(r.detail)}</span></div>
-        ${rank}
-      </div>`;
-    }).join('');
-    const n = groups[g].length;
-    return `<div class="rec-group">
-      <h4><span>${esc(g)}</span><span>${n} ${n === 1 ? 'entry' : 'entries'}</span></h4>
-      ${rows}
-    </div>`;
-  }).join('');
-})();
-
-document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    render(chip.dataset.filter);
-  });
-});
-
-/* ── drawer ────────────────────────────────────────────────────── */
-const scrim = document.getElementById('scrim');
-const drawer = document.getElementById('drawer');
-const drawerIn = document.getElementById('drawerIn');
-let lastFocus = null;
-
-function section(title, body){
-  return body ? `<section><h4>${esc(title)}</h4><p>${esc(body)}</p></section>` : '';
-}
-
-function mediaBlock(p){
-  const m = p.media || {};
-  if(m.kind === 'youtube' && m.id){
-    const poster = m.poster || `https://i.ytimg.com/vi/${m.id}/maxresdefault.jpg`;
-    return `<section><h4>Video</h4>
-      <div class="embed" data-yt="${esc(m.id)}" role="button" tabindex="0" aria-label="Play video">
-        <img src="${esc(poster)}" alt=""><div class="play"><span>▶ Play</span></div>
-      </div></section>`;
-  }
-  if(m.kind === 'video' && m.src){
-    return `<section><h4>Video</h4>
-      <video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ''} controls playsinline
-             style="width:100%;border:1px solid var(--rule)"></video></section>`;
-  }
-  if(m.kind === 'image' && m.src){
-    return `<section><h4>Overview</h4><img src="${esc(m.src)}" alt="" style="border:1px solid var(--rule);width:100%"></section>`;
-  }
-  return '';
-}
-
-function open(id){
-  const p = PROJECTS.find(x => x.id === id);
-  if(!p) return;
-  const t = TRACKS[p.track] || {label:'Work'};
-  const gallery = (p.gallery || []).length
-    ? `<section><h4>Gallery</h4><div class="gallery">${p.gallery.map(g => `<img src="${esc(g)}" alt="" loading="lazy">`).join('')}</div></section>`
-    : '';
-  const tools = (p.tools || []).length
-    ? `<section><h4>Tools</h4><div class="toolrow">${p.tools.map(x => `<span class="tool">${esc(x)}</span>`).join('')}</div></section>`
-    : '';
-  const siteLink = p.url
-    ? `<p class="meta"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--air);text-decoration:underline">${esc(p.urlLabel || 'Visit site →')}</a></p>`
-    : '';
-
-  drawerIn.innerHTML = `
-    <button class="drawer-close" id="closeBtn">✕ Close</button>
-    <h2 id="dTitle">${esc(p.title)}</h2>
-    <p class="meta">${esc(t.label)} · ${esc(p.year)} · ${esc(p.role)}</p>
-    ${siteLink}
-    ${mediaBlock(p)}
-    ${section('Problem', p.problem)}
-    ${section('Approach', p.approach)}
-    ${section('My contribution', p.contribution)}
-    ${section('Results', p.results)}
-    ${tools}
-    ${gallery}
-    ${section('What I would do differently', p.learned)}`;
-
-  lastFocus = document.activeElement;
-  scrim.classList.add('open');
-  drawer.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('closeBtn').focus();
-}
-
-function close(){
-  scrim.classList.remove('open');
-  drawer.classList.remove('open');
-  document.body.style.overflow = '';
-  if(lastFocus) lastFocus.focus();
-}
-
-cardsEl.addEventListener('click', e => {
-  const card = e.target.closest('.card');
-  if(card) open(card.dataset.id);
-});
-scrim.addEventListener('click', close);
-document.addEventListener('click', e => { if(e.target.id === 'closeBtn') close(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && drawer.classList.contains('open')) close(); });
-
-drawerIn.addEventListener('click', e => {
-  const em = e.target.closest('.embed');
-  if(em && em.dataset.yt){
-    em.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${em.dataset.yt}?autoplay=1&rel=0"
-      title="Project video" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
-      allowfullscreen></iframe>`;
-  }
-});
-drawerIn.addEventListener('keydown', e => {
-  if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('embed')){
-    e.preventDefault(); e.target.click();
-  }
-});
-
-/* ── scroll reveal ─────────────────────────────────────────────── */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-}, {rootMargin:'0px 0px -60px 0px'});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-document.getElementById('updated').textContent =
-  new Date().toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+  (function(){
+    var b=document.getElementById('theme'), r=document.documentElement;
+    b.addEventListener('click',function(){
+      var dark = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      r.dataset.theme = dark ? 'light' : 'dark';
+      try{localStorage.setItem('theme',r.dataset.theme);}catch(e){}
+    });
+  })();
 </script>
 </body>
 </html>
