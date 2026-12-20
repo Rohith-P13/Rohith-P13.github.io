@@ -178,6 +178,14 @@ section{scroll-margin-top:56px}
 .gallery .wide img{height:auto;aspect-ratio:16/9}
 .gallery button:hover img{transform:scale(1.035)}
 .gallery figcaption{color:var(--muted);font-size:.88rem;margin-top:8px}
+.gallery button{position:relative}
+.gallery figure.is-hidden{display:none}
+.more-badge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:rgba(10,12,16,.58);color:#fff;font-size:1.9rem;font-weight:600;line-height:1.1;border-radius:inherit}
+.more-badge small{font-size:.8rem;font-weight:500;opacity:.9}
+.more-toggle{display:inline-flex;align-items:center;gap:6px;margin:12px 0 4px;padding:6px 14px;border:1px solid var(--rule);
+  border-radius:999px;background:var(--card);color:var(--fg);font:inherit;font-size:.88rem;cursor:pointer}
+.more-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:94vh;color:#fff;overflow:visible}
 .lightbox::backdrop{background:rgba(8,9,12,.88)}
 .lightbox img{display:block;max-width:min(96vw,1100px);max-height:84vh;margin:0 auto;border-radius:8px}
@@ -501,6 +509,13 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     <figure><button type="button" data-full="assets/img/event-amplify-slide.jpg"><img src="assets/img/event-amplify-slide-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Opening slide of the Physical AI Workshop on the screen"></button><figcaption>Workshop opening session</figcaption></figure>
     <figure><button type="button" data-full="assets/img/event-nvidia-banner.jpg"><img src="assets/img/event-nvidia-banner-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="NVIDIA Developer Program banner at the workshop venue"></button><figcaption>At the venue</figcaption></figure>
   </div>
+  <h3 class="g">Curiosity · South Park Commons · IIM Bangalore · 31 May 2026</h3>
+  <div class="gallery ev">
+    <figure><button type="button" data-full="assets/img/event-curiosity-hyperspawn.jpg"><img src="assets/img/event-curiosity-hyperspawn-sm.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Hyperspawn Robotics booth with its open humanoid robot platform"></button><figcaption>Hyperspawn Robotics booth</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-curiosity-xspecies.jpg"><img src="assets/img/event-curiosity-xspecies-sm.jpg" width="640" height="360" loading="lazy" decoding="async" alt="xSpecies AI booth with its humanoid robot"></button><figcaption>xSpecies AI booth</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-curiosity-frntl.jpg"><img src="assets/img/event-curiosity-frntl-sm.jpg" width="640" height="360" loading="lazy" decoding="async" alt="FRNTL booth with a humanoid on display"></button><figcaption>FRNTL booth</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/event-curiosity-exobonic.jpg"><img src="assets/img/event-curiosity-exobonic-sm.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Exobonic Innovations and BloomRehab booths with a rehabilitation exoskeleton"></button><figcaption>Exobonic Innovations and BloomRehab booths</figcaption></figure>
+  </div>
   <h3 class="g">ARTPARK open house · IISc Bangalore · 14 May 2026</h3>
   <div class="gallery ev three">
     <figure><button type="button" data-full="assets/img/event-artpark-humanoid.jpg"><img src="assets/img/event-artpark-humanoid-sm.jpg" width="479" height="640" loading="lazy" decoding="async" alt="A humanoid robot walking on the floor of a large test bay"></button><figcaption>A humanoid walking in the test bay.</figcaption></figure>
@@ -669,14 +684,40 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     fbtn.forEach(function(btn){var f=btn.dataset.f;
       if(f!=='all' && !projs.some(function(p){return p.dataset.cat===f;})) btn.hidden=true;});
 
-    /* lightbox */
+    /* event galleries: one row shows, the rest sit behind a "+N" tile */
+    var small=window.matchMedia('(max-width:720px)').matches;
+    [].slice.call(document.querySelectorAll('.gallery.ev')).forEach(function(g){
+      var figs=[].slice.call(g.querySelectorAll('figure'));
+      var keep=small?2:(g.classList.contains('three')?3:2);
+      if(figs.length<=keep) return;
+      var extra=figs.length-keep, last=figs[keep-1].querySelector('button');
+      var badge=document.createElement('span'); badge.className='more-badge';
+      badge.innerHTML='+'+extra+'<small>more photos</small>';
+      var tog=document.createElement('button'); tog.type='button'; tog.className='more-toggle';
+      tog.setAttribute('aria-expanded','false');
+      function set(open){
+        figs.forEach(function(f,i){ if(i>=keep) f.classList.toggle('is-hidden',!open); });
+        if(open){ if(badge.parentNode) badge.remove(); } else last.appendChild(badge);
+        tog.textContent=open?'Show fewer':'View all '+figs.length+' photos';
+        tog.setAttribute('aria-expanded',open?'true':'false');
+        g.dataset.open=open?'1':'';
+      }
+      last.addEventListener('click',function(e){ if(!g.dataset.open){ e.stopImmediatePropagation(); set(true); } },true);
+      tog.addEventListener('click',function(){ set(!g.dataset.open); if(!g.dataset.open) g.previousElementSibling.scrollIntoView({block:'nearest'}); });
+      g.parentNode.insertBefore(tog,g.nextSibling);
+      set(false);
+    });
+
+    /* lightbox: arrows and swipes move through the photos of the same event */
     var dlg=document.getElementById('lightbox');
-    var shots=[].slice.call(document.querySelectorAll('.gallery button'));
+    var all=[].slice.call(document.querySelectorAll('.gallery button'));
     if(dlg && dlg.showModal){
-      var im=dlg.querySelector('img'), cap=dlg.querySelector('.cap'), at=0;
-      function show(i){at=(i+shots.length)%shots.length;var b=shots[at],t=b.querySelector('img');
-        im.src=b.dataset.full; im.alt=t.alt; cap.textContent=b.parentNode.querySelector('figcaption').textContent;}
-      shots.forEach(function(b,i){b.addEventListener('click',function(){show(i);dlg.showModal();});});
+      var im=dlg.querySelector('img'), cap=dlg.querySelector('.cap'), at=0, set=all;
+      function show(i){at=(i+set.length)%set.length;var b=set[at],t=b.querySelector('img');
+        im.src=b.dataset.full; im.alt=t.alt;
+        cap.textContent=b.parentNode.querySelector('figcaption').textContent+(set.length>1?'  ('+(at+1)+' of '+set.length+')':'');}
+      all.forEach(function(b){b.addEventListener('click',function(){
+        set=[].slice.call(b.closest('.gallery').querySelectorAll('button')); show(set.indexOf(b)); dlg.showModal();});});
       dlg.addEventListener('click',function(e){
         var a=e.target.dataset && e.target.dataset.act;
         if(a==='close' || e.target===dlg) dlg.close();
@@ -691,7 +732,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
       dlg.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
         if(Math.abs(dx)>40) show(at+(dx<0?1:-1)); x0=null;});
     } else {
-      shots.forEach(function(b){b.addEventListener('click',function(){location.href=b.dataset.full;});});
+      all.forEach(function(b){b.addEventListener('click',function(){location.href=b.dataset.full;});});
     }
   })();
 </script>
