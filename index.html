@@ -189,7 +189,8 @@ section{scroll-margin-top:56px}
 /* ── gallery + lightbox ──────────── */
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .gallery figure{margin:0}
-.gallery.ev img{height:240px}
+.gallery.ev{grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery.ev img{height:200px}
 .gallery.three{grid-template-columns:repeat(3,1fr)}
 .gallery.three img{height:260px}
 #lab h3.g{margin-top:30px}
@@ -251,7 +252,12 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
   .gallery{grid-template-columns:1fr}
   .gallery img{height:auto;aspect-ratio:4/3}
   .gallery.three{grid-template-columns:1fr}
-  .gallery.ev img,.gallery.three img{height:auto;aspect-ratio:4/3}
+  .gallery.ev{grid-template-columns:repeat(3,1fr);gap:6px}
+  .gallery.ev img,.gallery.three img{height:auto;aspect-ratio:1/1}
+  .gallery.ev figcaption{display:none}
+  .gallery.ev button{border-radius:8px}
+  .more-badge{font-size:1.3rem}
+  .more-badge small{font-size:.62rem}
   .mininav{justify-content:flex-start}
   .lb-p,.lb-n{top:auto;bottom:18px;margin:0}
 }
@@ -535,10 +541,10 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
 <section id="lab" aria-labelledby="h-lab">
   <h2 id="h-lab">Lab &amp; events</h2>
   <p class="sub">Where the robots live, and the rooms where I learn from others. Tap a photo to open it.</p>
-  <div class="gallery">
+  <div class="gallery ev">
     <figure><button type="button" data-full="assets/img/lab-humanoid.jpg"><img src="assets/img/lab-humanoid-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="A humanoid robot arm reaching for a part on a workbench while a learned policy runs on a laptop"></button><figcaption>A humanoid reaching for a part while a learned policy runs on the laptop.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/lab-teleop.jpg"><img src="assets/img/lab-teleop-sm.jpg" width="567" height="640" loading="lazy" decoding="async" alt="A robotics lab with a leader-arm teleoperation rig in front and humanoid robot stations behind"></button><figcaption>The lab floor: a leader-arm teleoperation rig, with humanoid stations behind.</figcaption></figure>
-    <figure class="wide"><button type="button" data-full="assets/img/lab-cameras.jpg"><img src="assets/img/lab-cameras-sm.jpg" width="640" height="406" loading="lazy" decoding="async" alt="Two camera views of a pick-and-place table with a blue bin, shown on a laptop screen"></button><figcaption>Two camera views of a pick-and-place task, as the policy sees it.</figcaption></figure>
+    <figure><button type="button" data-full="assets/img/lab-cameras.jpg"><img src="assets/img/lab-cameras-sm.jpg" width="640" height="406" loading="lazy" decoding="async" alt="Two camera views of a pick-and-place table with a blue bin, shown on a laptop screen"></button><figcaption>Two camera views of a pick-and-place task, as the policy sees it.</figcaption></figure>
   </div>
   <h3 class="g">Physical AI Workshop · IISc Bangalore · 30 Sep 2026</h3>
   <div class="gallery ev">
@@ -555,7 +561,7 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     <figure><button type="button" data-full="assets/img/event-curiosity-exobonic.jpg"><img src="assets/img/event-curiosity-exobonic-sm.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Exobonic Innovations and BloomRehab booths with a rehabilitation exoskeleton"></button><figcaption>Exobonic Innovations and BloomRehab booths</figcaption></figure>
   </div>
   <h3 class="g">ARTPARK open house · IISc Bangalore · 14 May 2026</h3>
-  <div class="gallery ev three">
+  <div class="gallery ev">
     <figure><button type="button" data-full="assets/img/event-artpark-humanoid.jpg"><img src="assets/img/event-artpark-humanoid-sm.jpg" width="479" height="640" loading="lazy" decoding="async" alt="A humanoid robot walking on the floor of a large test bay"></button><figcaption>A humanoid walking in the test bay.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/event-artpark-manipulators.jpg"><img src="assets/img/event-artpark-manipulators-sm.jpg" width="490" height="640" loading="lazy" decoding="async" alt="Bimanual mobile manipulators and robot arms set up on tables at an open house"></button><figcaption>Bimanual mobile manipulators on show.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/event-artpark-lab.jpg"><img src="assets/img/event-artpark-lab-sm.jpg" width="640" height="610" loading="lazy" decoding="async" alt="A robotics lab with robot arms, seen through a glass partition"></button><figcaption>A robot lab, seen through the glass.</figcaption></figure>
@@ -573,13 +579,13 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     <figure><button type="button" data-full="assets/img/event-iitm-ai-ent-group.jpg"><img src="assets/img/event-iitm-ai-ent-group-sm.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Group photo of participants with the course instructor in a classroom at IIT Madras"></button><figcaption>With the instructor, Lakshmi Shankar, former VP of Product Strategy &amp; Insights for Google Search and General Partner at Together Fund</figcaption></figure>
   </div>
   <h3 class="g">Crane load-sensing device · on site</h3>
-  <div class="gallery ev three">
+  <div class="gallery ev">
     <figure><button type="button" data-full="assets/img/crane-roof.jpg"><img src="assets/img/crane-roof-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="The camera device on the roof of a mobile crane's cab, under the boom"></button><figcaption>The device on the cab roof, under the boom.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/crane-cab.jpg"><img src="assets/img/crane-cab-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="A mobile crane cab by a highway with the device mounted on its roof"></button><figcaption>Mounted on the crane for a real-time trial.</figcaption></figure>
     <figure><button type="button" data-full="assets/img/crane-site.jpg"><img src="assets/img/crane-site-sm.jpg" width="480" height="640" loading="lazy" decoding="async" alt="View from the crane toward another mobile crane parked by the highway"></button><figcaption>On site, by the highway</figcaption></figure>
   </div>
   <h3 class="g">NIRS diabetic foot ulcer device · build</h3>
-  <div class="gallery ev three">
+  <div class="gallery ev">
     <figure><button type="button" data-full="assets/img/nirs-handheld.jpg"><img src="assets/img/nirs-handheld-sm.jpg" width="538" height="640" loading="lazy" decoding="async" alt="The handheld NIRS device with its touchscreen"></button><figcaption>Handheld unit: 3D-printed housing, touchscreen</figcaption></figure>
     <figure><button type="button" data-full="assets/img/nirs-handheld-2.jpg"><img src="assets/img/nirs-handheld-2-sm.jpg" width="538" height="640" loading="lazy" decoding="async" alt="Another view of the handheld NIRS device"></button><figcaption>Handheld unit, second view</figcaption></figure>
     <figure><button type="button" data-full="assets/img/nirs-led-ring.jpg"><img src="assets/img/nirs-led-ring-sm.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Sensor board: a ring of LEDs around a camera module"></button><figcaption>Sensor head: LED ring around a camera</figcaption></figure>
@@ -734,11 +740,11 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
     var small=window.matchMedia('(max-width:720px)').matches;
     [].slice.call(document.querySelectorAll('.gallery.ev')).forEach(function(g){
       var figs=[].slice.call(g.querySelectorAll('figure'));
-      var keep=small?2:(g.classList.contains('three')?3:2);
+      var keep=3;
       if(figs.length<=keep) return;
       var extra=figs.length-keep, last=figs[keep-1].querySelector('button');
       var badge=document.createElement('span'); badge.className='more-badge';
-      badge.innerHTML='+'+extra+'<small>more photos</small>';
+      badge.innerHTML='+'+extra+'<small>'+(extra===1?'more photo':'more photos')+'</small>';
       var tog=document.createElement('button'); tog.type='button'; tog.className='more-toggle';
       tog.setAttribute('aria-expanded','false');
       function set(open){
