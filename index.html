@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Rohith P","jobTitle":"Senior Robotics Simulation Engineer","worksFor":{"@type":"Organization","name":"Quest Global"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hindustan Institute of Technology & Science"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rohithperumalsamy1306/","https://github.com/Rohith-P13"]}
+{"@context":"https://schema.org","@type":"Person","name":"Rohith P","image":"https://rohith-p13.github.io/assets/img/photo.jpg","jobTitle":"Senior Robotics Simulation Engineer","worksFor":{"@type":"Organization","name":"Quest Global"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Hindustan Institute of Technology & Science"},"address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rohithperumalsamy1306/","https://github.com/Rohith-P13"]}
 </script>
 <script>
   /* apply saved theme before paint, so there is no flash */
@@ -74,7 +74,8 @@ header p{margin:0 0 14px}
   background:linear-gradient(145deg,var(--accent-soft),var(--rule));display:grid;place-items:center;
   box-shadow:0 1px 0 var(--rule),0 12px 32px -18px rgba(0,0,0,.35)}
 .photo span{font:600 3.4rem var(--serif);color:var(--accent);letter-spacing:-.02em}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule)}
+.photo{outline:1px solid var(--rule);outline-offset:4px}
 
 /* ── sections ─────────────────────── */
 section{padding:30px 0 10px;border-top:1px solid var(--rule)}
@@ -264,10 +265,9 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
       <li>Quest Global</li><li>Renesas Electronics <small>client</small></li><li>IITM Pravartak</li><li>BotForge Labs</li><li>Doozy Robotics</li><li>MadeIt, IIITDM</li><li>TVS Motors</li><li>DRDO CABS</li>
     </ul>
   </div>
-  <div class="photo" aria-hidden="true">
-    <span>RP</span>
-    <!-- Add your photo as assets/img/photo.jpg (square, ~600×600). Until then the initials show. -->
-    <img src="assets/img/photo.jpg" alt="" onerror="this.remove()">
+  <div class="photo">
+    <span aria-hidden="true">RP</span>
+    <img src="assets/img/photo-400.jpg" srcset="assets/img/photo-400.jpg 400w, assets/img/photo.jpg 600w" sizes="200px" width="400" height="400" alt="Rohith P" decoding="async" fetchpriority="high" onerror="this.remove()">
   </div>
 </header>
 
