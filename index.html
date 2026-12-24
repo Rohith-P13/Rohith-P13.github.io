@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Rohith P · Robotics &amp; Physical AI">
-<meta property="og:description" content="Robot learning, sim-to-real and bimanual manipulation. Isaac Sim, Isaac Lab, VLA fine-tuning, cuRobo.">
+<meta property="og:description" content="Robot learning, sim-to-real and bimanual manipulation. Isaac Sim, Isaac Lab, VLA fine-tuning.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
@@ -363,29 +363,6 @@ footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;colo
       <p class="meta"><span class="tag ai">Physical AI</span>Solo · 2025</p>
       <p>An imitation-learning pipeline on the Push-T benchmark. Averaging over demonstrations picks the mean action, which is often not a valid action at all, so the policy uses a Diffusion Policy with a ViT encoder to model the full distribution over action sequences. Evaluated on Push-T, including recovery when the object is disturbed mid-task.</p>
       <ul class="facts"><li>Diffusion Policy</li><li>Vision Transformers</li><li>PyTorch</li><li>Push-T</li></ul>
-    </div>
-  </article>
-
-  <article class="proj">
-    <div class="thumb">
-      <svg viewBox="0 0 200 150" role="img" aria-label="Illustration of a robot arm planning around an obstacle">
-        <rect width="200" height="150" fill="var(--card)"/>
-        <rect x="92" y="62" width="34" height="44" rx="3" fill="var(--ill-soft)" stroke="currentColor" stroke-width="1.4" opacity=".9"/>
-        <g fill="none" stroke="var(--ill-accent)" stroke-width="1.3" opacity=".45">
-          <path d="M70 44 C 110 20, 150 30, 166 96"/><path d="M70 44 C 120 34, 170 50, 166 96"/><path d="M70 44 C 96 46, 140 120, 166 96"/><path d="M70 44 C 80 112, 140 126, 166 96"/>
-        </g>
-        <path d="M70 44 C 110 8, 160 30, 166 96" fill="none" stroke="var(--ill-accent)" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="166" cy="96" r="5" fill="none" stroke="var(--ill-accent)" stroke-width="2"/><circle cx="166" cy="96" r="1.8" fill="var(--ill-accent)"/>
-        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 132 V98 L52 66 L70 44"/></g>
-        <g fill="var(--card)" stroke="currentColor" stroke-width="2.2"><circle cx="34" cy="98" r="4.5"/><circle cx="52" cy="66" r="4.5"/><circle cx="70" cy="44" r="4"/></g>
-        <rect x="22" y="132" width="24" height="6" rx="2" fill="currentColor"/>
-      </svg>
-    </div>
-    <div>
-      <h3>GPU-accelerated motion planning with cuRobo</h3>
-      <p class="meta"><span class="tag ai">Physical AI</span>MadeIt Innovation Foundation · 2024</p>
-      <p>Classical planners were too slow to replan inside the control loop, so the arm could not react to a scene that changed after planning began. I implemented GPU-accelerated inverse kinematics with cuRobo for collision-free trajectories fast enough to run online, then integrated it into existing robot systems and validated it across manipulation and reach scenarios.</p>
-      <ul class="facts"><li>cuRobo</li><li>Inverse kinematics</li><li>ROS 2</li><li>CUDA</li></ul>
     </div>
   </article>
 
