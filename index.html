@@ -141,15 +141,18 @@ h3.g{font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;co
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 .orgs-h{font:600 .7rem var(--sans)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:24px 0 8px!important}
 .orgs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font:600 .95rem/1.5 var(--serif);color:var(--muted)}
-.orgs{align-items:center;gap:10px 10px}
-.orgs li{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--card)}
+.orgs{align-items:stretch;justify-content:center;gap:10px}
+.orgs li{flex:0 0 calc((100% - 20px)/3);box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-height:64px;padding:8px 8px;border:1px solid var(--rule);border-radius:12px;background:var(--card);font-size:.86rem;line-height:1.25;text-align:center}
+.orgs .lg{flex:0 0 auto;max-width:100%;box-sizing:border-box}
 .orgs .lg{display:inline-flex;align-items:center;height:24px;padding:2px 6px;border-radius:6px;background:#fff}
 .orgs .lg img{height:18px;width:auto;display:block}
 .orgs .lg img.emblem{height:22px}
 .orgs .lg.bare{padding:0;background:none}
 .orgs .lg.bare img{border-radius:5px}
 .orgs .lg img.tile{height:24px}
-.orgs small{font:500 .66rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-left:4px}
+.orgs small{display:block;font:500 .66rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:2px 0 0}
+.orgs .lg img{max-width:100%;object-fit:contain}
 
 /* ── mini nav ─────────────────────── */
 .mininav{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;gap:4px;align-items:center;justify-content:center;
@@ -221,6 +224,10 @@ section{scroll-margin-top:56px}
 footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 56px;color:var(--faint);font-size:.84rem}
 
 @media (max-width:720px){
+  .orgs li{padding:8px 5px;font-size:.74rem}
+  .orgs .lg{max-width:100%;box-sizing:border-box}
+  .orgs .lg img,.orgs .lg img.emblem,.orgs .lg img.tile{width:auto;height:auto;max-width:100%;max-height:18px}
+  .orgs .lg img.emblem,.orgs .lg img.tile{max-height:22px}
   header{grid-template-columns:1fr;gap:22px;padding:56px 0 30px}
   .photo{order:-1;width:120px;height:120px}
   .photo span{font-size:2.2rem}
